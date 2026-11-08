@@ -1,0 +1,50 @@
+.section {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+}
+
+.location {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface-raised);
+}
+
+.location h3 {
+  margin: 0 0 0.75rem;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prices li {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}

@@ -1,20 +1,25 @@
-import Catalog from './components/Catalog'
-import Contacts from './components/Contacts'
-import Footer from './components/Footer'
-import Gallery from './components/Gallery'
-import Header from './components/Header'
-import News from './components/News'
-import OpenCourts from './components/OpenCourts'
-import Reviews from './components/Reviews'
-import Tournaments from './components/Tournaments'
+import styles from "./App.module.css"
+import Footer from "./components/layout/Footer"
+import Header from "./components/layout/Header"
+import Catalog from "./components/sections/commerce/Catalog"
+import CurrentPromotions from "./components/sections/commerce/CurrentPromotions"
+import PcConfigurations from "./components/sections/commerce/PcConfigurations"
+import News from "./components/sections/community/News"
+import OpenCourts from "./components/sections/community/OpenCourts"
+import Tournaments from "./components/sections/community/Tournaments"
+import Contacts from "./components/sections/content/Contacts"
+import Gallery from "./components/sections/content/Gallery"
+import Reviews from "./components/sections/content/Reviews"
 
 function App() {
   return (
     <>
       <Header />
-      <main>
-        <Catalog />
+      <main className={styles.main}>
         <News />
+        <Catalog />
+        <CurrentPromotions />
+        <PcConfigurations />
         <Tournaments />
         <OpenCourts />
         <Gallery />
@@ -23,7 +28,7 @@ function App() {
       </main>
       <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
