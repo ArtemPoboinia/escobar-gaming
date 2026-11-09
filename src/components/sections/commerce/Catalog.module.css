@@ -25,6 +25,10 @@
   background: var(--color-surface-raised);
 }
 
+.location {
+  grid-column: 1 / -1;
+}
+
 .location h3 {
   margin: 0 0 0.75rem;
   color: #fff;
@@ -32,19 +36,103 @@
   line-height: 1.5;
 }
 
-.prices {
+.tariffGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.tariffCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(0 229 27 / 65%);
+  border-radius: 0.65rem;
+  background: #080b09;
+}
+
+.tariffHeader {
+  min-height: 4.25rem;
+  padding: 0.5rem 0.4rem;
+  background: #00e51b;
+  color: #050806;
+  text-align: center;
+}
+
+.tariffHeader h4 {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tariffHeader p {
+  margin: 0.1rem 0 0;
+  font-size: clamp(0.7rem, 1.15vw, 0.9rem);
+  line-height: 1.25;
+}
+
+.tariffRows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.prices li {
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-muted);
-  font-size: 0.875rem;
+.tariffRow {
+  display: grid;
+  min-height: 4.25rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.05rem;
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+}
+
+.tariffRow + .tariffRow {
+  border-top: 1px solid rgb(0 229 27 / 65%);
+}
+
+.tariffType {
+  color: #d7ddd8;
+  font-size: clamp(0.65rem, 1.1vw, 0.875rem);
+  overflow-wrap: anywhere;
+}
+
+.tariffPrice {
+  color: #00e51b;
+  font-size: clamp(0.85rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.consoleCard .tariffHeader {
+  display: grid;
+  min-height: 4.25rem;
+  place-items: center;
+}
+
+.consoleCard .tariffHeader h4 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+@media (max-width: 760px) {
+  .tariffGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .tariffGrid {
+    gap: 0.4rem;
+  }
+
+  .tariffHeader {
+    min-height: 3.75rem;
+  }
+
+  .tariffRow {
+    min-height: 3.75rem;
+  }
 }
