@@ -2,8 +2,10 @@
   padding: 1.1rem 1.35rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: rgb(17 21 17 / 94%);
-  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 14%);
+  background: rgb(25 28 31 / 96%);
+  box-shadow:
+    0 1.25rem 3rem rgb(0 0 0 / 14%),
+    inset 0 1px rgb(255 255 255 / 3%);
 }
 
 .brand {
@@ -21,7 +23,7 @@
   place-items: center;
   border: 1px solid var(--color-border-accent);
   border-radius: 0.75rem;
-  background: rgb(183 235 99 / 8%);
+  background: rgb(0 229 27 / 9%);
   color: var(--color-accent);
   font-size: 0.9rem;
   font-weight: 800;
@@ -30,7 +32,7 @@
 
 .title {
   margin: 0;
-  color: #f5f7f1;
+  color: #fff;
   font-size: clamp(1.35rem, 3vw, 1.8rem);
   font-weight: 750;
   letter-spacing: -0.045em;
@@ -58,7 +60,7 @@
   padding: 0.48rem 0.68rem;
   border: 1px solid transparent;
   border-radius: 0.55rem;
-  color: #b8beb4;
+  color: #b8bec3;
   font-size: 0.84rem;
   text-decoration: none;
   transition:
@@ -83,7 +85,7 @@
 .link:nth-child(3):hover,
 .link:nth-child(3):focus-visible {
   border-color: var(--color-accent);
-  background: rgb(183 235 99 / 9%);
+  background: rgb(0 229 27 / 9%);
 }
 
 @media (max-width: 600px) {

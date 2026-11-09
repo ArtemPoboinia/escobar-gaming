@@ -8,7 +8,7 @@
 
 .title {
   margin: 0;
-  color: #f3f5ef;
+  color: #f6f7f8;
   font-size: clamp(1.25rem, 2.3vw, 1.55rem);
   font-weight: 700;
   letter-spacing: -0.035em;

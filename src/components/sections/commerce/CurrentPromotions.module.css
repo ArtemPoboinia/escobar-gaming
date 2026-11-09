@@ -3,7 +3,7 @@
   border: 1px solid var(--color-border-accent);
   border-radius: 0.9rem;
   background:
-    linear-gradient(145deg, rgb(183 235 99 / 4%), transparent 44%),
+    linear-gradient(145deg, rgb(0 229 27 / 5%), transparent 48%),
     var(--color-surface);
 }
 
@@ -22,7 +22,7 @@
 
 .title {
   margin: 0;
-  color: #f3f5ef;
+  color: #fff;
   font-size: clamp(1.3rem, 2.5vw, 1.65rem);
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -43,7 +43,7 @@
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 0.7rem;
-  background: #0c100c;
+  background: #14171a;
 }
 
 .overnightCard {
@@ -60,8 +60,8 @@
   gap: 0.5rem;
   padding: 0.75rem 0.9rem;
   border-bottom: 1px solid var(--color-border);
-  background: rgb(183 235 99 / 7%);
-  color: #f3f5ef;
+  background: rgb(0 229 27 / 7%);
+  color: #fff;
 }
 
 .offerHeading h3,
@@ -105,7 +105,7 @@
 .rateHeader {
   flex: 0 0 1.8rem;
   min-height: 1.8rem;
-  color: #858e82;
+  color: #aeb6bc;
   font-size: 0.64rem;
   text-align: center;
 }
@@ -125,7 +125,7 @@
 }
 
 .zone {
-  color: #c4c9c0;
+  color: #d3d8dc;
   font-size: 0.74rem;
   font-weight: 500;
   text-align: left;
@@ -146,7 +146,7 @@
 }
 
 .specialCard h3 {
-  color: #f3f5ef;
+  color: #fff;
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -184,7 +184,7 @@
 
 .rewardCard h3 {
   margin: 0;
-  color: #dce1d7;
+  color: #e6eaed;
   font-size: clamp(0.74rem, 1.25vw, 0.88rem);
   font-weight: 650;
   line-height: 1.2;
@@ -199,7 +199,7 @@
 
 .rewardFeatured {
   border-color: var(--color-border-accent);
-  background: linear-gradient(135deg, rgb(183 235 99 / 8%), #0c100c 72%);
+  background: linear-gradient(135deg, rgb(0 229 27 / 9%), #14171a 72%);
 }
 
 .rewardFeatured p {
