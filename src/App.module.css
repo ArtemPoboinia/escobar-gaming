@@ -2,9 +2,23 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
-  margin-block: 1.25rem;
+  margin-block: 0.8rem 1.25rem;
 }
 
 .main > * {
+  position: relative;
   min-width: 0;
+}
+
+@media (hover: hover) {
+  .main > * {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .main > *:hover {
+    border-color: #454c52;
+    box-shadow: 0 0.6rem 1.8rem rgb(0 0 0 / 12%);
+  }
 }
