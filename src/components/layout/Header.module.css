@@ -1,0 +1,47 @@
+.header {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at top right, rgb(158 227 59 / 12%), transparent 42%),
+    var(--color-surface);
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  color: #fff;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.link {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--color-accent);
+  background: rgb(158 227 59 / 8%);
+  color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 1rem;
+  }
+}
