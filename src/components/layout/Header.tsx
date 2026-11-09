@@ -1,11 +1,12 @@
+import brandIcon from "../../EscobarGaming_V5.svg"
 import styles from "./Header.module.css"
 
 function Header() {
   return (
     <header className={styles.header}>
       <div className={styles.brand}>
-        <span className={styles.brandMark} aria-hidden="true">
-          EG
+        <span className={styles.brandIcon} aria-hidden="true">
+          <img className={styles.brandImage} src={brandIcon} alt="" />
         </span>
         <div>
           <p className={styles.eyebrow}>Компьютерный клуб</p>
