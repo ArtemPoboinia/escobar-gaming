@@ -4,17 +4,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   padding: 1.25rem 0.25rem 0.5rem;
-  border-top: 1px solid rgb(0 229 27 / 35%);
+  border-top: 1px solid var(--color-border);
 }
 
 .title {
   margin: 0;
-  color: var(--color-accent);
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  color: #f1f3ed;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .copyright {

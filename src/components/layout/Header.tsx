@@ -3,7 +3,15 @@ import styles from "./Header.module.css"
 function Header() {
   return (
     <header className={styles.header}>
-      <h1 className={styles.title}>Escobar Gaming</h1>
+      <div className={styles.brand}>
+        <span className={styles.brandMark} aria-hidden="true">
+          EG
+        </span>
+        <div>
+          <p className={styles.eyebrow}>Компьютерный клуб</p>
+          <h1 className={styles.title}>Escobar Gaming</h1>
+        </div>
+      </div>
       <nav className={styles.navigation} aria-label="Основная навигация">
         <a className={styles.link} href="#news">Новости</a>
         <a className={styles.link} href="#catalog">Каталог</a>

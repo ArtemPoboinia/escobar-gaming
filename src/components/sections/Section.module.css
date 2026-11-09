@@ -1,32 +1,22 @@
 .section {
-  position: relative;
-  overflow: hidden;
-  min-height: 8rem;
-  padding: clamp(1.1rem, 3vw, 1.75rem);
-  border: 1px solid rgb(0 229 27 / 22%);
-  border-radius: 1rem;
-  background:
-    radial-gradient(ellipse at 85% 10%, rgb(0 229 27 / 9%), transparent 34%),
-    repeating-linear-gradient(
-      132deg,
-      transparent 0,
-      transparent 8rem,
-      rgb(0 229 27 / 3%) 8.1rem,
-      transparent 8.25rem
-    ),
-    #080b09;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
 }
 
 .title {
   margin: 0;
-  color: #fff;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.15;
-  text-transform: uppercase;
+  color: #f3f5ef;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
 }
 
 @media (max-width: 420px) {
   .section {
-    padding: 0.85rem;
+    padding: 1rem;
   }
 }

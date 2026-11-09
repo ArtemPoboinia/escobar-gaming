@@ -1,45 +1,38 @@
 .section {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.1rem, 3vw, 1.75rem);
-  border: 1px solid rgb(0 229 27 / 22%);
-  border-radius: 1rem;
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--color-border-accent);
+  border-radius: 0.9rem;
   background:
-    radial-gradient(ellipse at 85% 10%, rgb(0 229 27 / 9%), transparent 34%),
-    repeating-linear-gradient(
-      132deg,
-      transparent 0,
-      transparent 8rem,
-      rgb(0 229 27 / 3%) 8.1rem,
-      transparent 8.25rem
-    ),
-    #080b09;
+    linear-gradient(145deg, rgb(183 235 99 / 4%), transparent 44%),
+    var(--color-surface);
 }
 
 .heading {
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.2rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.35rem;
-  color: #00e51b;
-  font-size: 0.68rem;
+  margin: 0 0 0.3rem;
+  color: var(--color-accent);
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .title {
   margin: 0;
-  color: #fff;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.15;
-  text-transform: uppercase;
+  color: #f3f5ef;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
 }
 
 .featuredOffers {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.85fr);
-  gap: 0.9rem;
+  gap: 0.75rem;
   align-items: stretch;
 }
 
@@ -48,9 +41,9 @@
 .rewardCard {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(0 229 27 / 72%);
-  border-radius: 0.75rem;
-  background: #050706;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: #0c100c;
 }
 
 .overnightCard {
@@ -60,43 +53,45 @@
 
 .offerHeading {
   display: flex;
-  min-height: 4rem;
+  min-height: 4.1rem;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.65rem 0.8rem;
-  background: #00e51b;
-  color: #050806;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  background: rgb(183 235 99 / 7%);
+  color: #f3f5ef;
 }
 
 .offerHeading h3,
 .specialCard h3 {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 800;
+  font-size: 0.98rem;
+  font-weight: 700;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .offerHeading p {
   margin: 0.15rem 0 0;
-  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
 }
 
 .dayBadge {
   padding: 0.3rem 0.5rem;
-  border: 1px solid rgb(5 8 6 / 32%);
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
 }
 
 .rateTable {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 0.35rem 0.65rem 0.2rem;
+  padding: 0.35rem 0.8rem 0.55rem;
 }
 
 .rateHeader,
@@ -110,7 +105,7 @@
 .rateHeader {
   flex: 0 0 1.8rem;
   min-height: 1.8rem;
-  color: #9aa79d;
+  color: #858e82;
   font-size: 0.64rem;
   text-align: center;
 }
@@ -122,16 +117,16 @@
 .rateRow {
   flex: 1;
   min-height: 2.45rem;
-  border-top: 1px solid rgb(0 229 27 / 35%);
-  color: #00e51b;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  color: var(--color-accent);
   font-size: clamp(0.82rem, 1.5vw, 1.05rem);
   font-weight: 800;
   text-align: center;
 }
 
 .zone {
-  color: #e7ece8;
-  font-size: 0.72rem;
+  color: #c4c9c0;
+  font-size: 0.74rem;
   font-weight: 500;
   text-align: left;
 }
@@ -139,7 +134,7 @@
 .specialOffers {
   display: grid;
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.55rem;
 }
 
 .specialCard {
@@ -151,34 +146,35 @@
 }
 
 .specialCard h3 {
-  color: #00e51b;
-  font-size: 0.9rem;
+  color: #f3f5ef;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .offerDetail {
   margin: 0.15rem 0 0.3rem;
-  color: #b7c0b9;
-  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
 }
 
 .offerPrice {
   margin: 0;
-  color: #00e51b;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 800;
+  color: var(--color-accent);
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  font-weight: 750;
   line-height: 1;
 }
 
 .rewards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 0.9rem;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
 }
 
 .rewardCard {
   display: grid;
-  min-height: 5rem;
+  min-height: 4.5rem;
   align-content: center;
   justify-items: center;
   gap: 0.25rem;
@@ -188,32 +184,31 @@
 
 .rewardCard h3 {
   margin: 0;
-  color: #00e51b;
-  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
-  font-weight: 800;
+  color: #dce1d7;
+  font-size: clamp(0.74rem, 1.25vw, 0.88rem);
+  font-weight: 650;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .rewardCard p {
   margin: 0;
-  color: #00e51b;
-  font-size: clamp(1rem, 2vw, 1.45rem);
-  font-weight: 800;
+  color: var(--color-accent);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-weight: 750;
 }
 
 .rewardFeatured {
-  border-color: #00e51b;
-  background: linear-gradient(135deg, rgb(0 229 27 / 16%), #050706 72%);
+  border-color: var(--color-border-accent);
+  background: linear-gradient(135deg, rgb(183 235 99 / 8%), #0c100c 72%);
 }
 
 .rewardFeatured p {
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
 
 .disclaimer {
-  margin: 0.9rem 0 0;
-  color: #a4afbd;
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
   font-size: 0.75rem;
   line-height: 1.5;
   text-align: center;
@@ -260,10 +255,6 @@
 }
 
 @media (max-width: 420px) {
-  .section {
-    padding: 0.85rem;
-  }
-
   .rateTable {
     padding-inline: 0.45rem;
   }
@@ -275,7 +266,7 @@
   }
 
   .rateHeader {
-    font-size: 0.58rem;
+    font-size: 0.62rem;
   }
 
   .rateRow {
@@ -283,7 +274,7 @@
   }
 
   .zone {
-    font-size: 0.65rem;
+    font-size: 0.68rem;
   }
 
   .rewards {

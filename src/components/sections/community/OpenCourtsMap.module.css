@@ -3,9 +3,9 @@
   height: clamp(20rem, 55vw, 34rem);
   margin-top: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgb(0 229 27 / 55%);
+  border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  background: #050706;
+  background: #0c100c;
 }
 
 .embedInfoAnchor {
@@ -39,10 +39,10 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.75rem;
-  border: 1px solid rgb(0 229 27 / 42%);
+  border: 1px solid var(--color-border);
   border-radius: 0.6rem;
-  background: #050706;
-  color: #e7ece8;
+  background: #0c100c;
+  color: #d7dcd3;
   font: inherit;
   font-size: 0.9rem;
   line-height: 1.4;
@@ -55,12 +55,12 @@
 
 .legendItem:hover,
 .legendItem:focus-visible {
-  border-color: #00e51b;
-  background: rgb(0 229 27 / 8%);
+  border-color: var(--color-border-accent);
+  background: rgb(183 235 99 / 5%);
 }
 
 .legendItem:focus-visible {
-  outline: 2px solid #00e51b;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -70,9 +70,10 @@
   width: 1.8rem;
   height: 1.8rem;
   place-items: center;
+  border: 1px solid var(--color-border-accent);
   border-radius: 50%;
-  background: #00e51b;
-  color: #050706;
+  background: rgb(183 235 99 / 10%);
+  color: var(--color-accent);
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -91,9 +92,9 @@
   max-width: min(32rem, calc(100% - 1.5rem));
   margin: 0.75rem;
   padding: 0.75rem 1rem;
-  border: 1px solid rgb(0 229 27 / 55%);
+  border: 1px solid var(--color-border-accent);
   border-radius: 0.5rem;
-  background: #080b09;
+  background: #111511;
   color: #fff;
   font-size: 0.875rem;
 }
@@ -109,9 +110,9 @@
   width: max-content;
   max-width: min(24rem, calc(100vw - 3rem));
   padding: 1rem;
-  border: 1px solid rgb(0 229 27 / 72%);
+  border: 1px solid var(--color-border-accent);
   border-radius: 0.65rem;
-  background: #080b09;
+  background: #111511;
   color: #fff;
   transform: translateX(-50%);
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 45%);
@@ -123,7 +124,7 @@
   left: 50%;
   width: 0;
   height: 0;
-  border-top: 0.55rem solid #00e51b;
+  border-top: 0.55rem solid var(--color-accent);
   border-right: 0.5rem solid transparent;
   border-left: 0.5rem solid transparent;
   content: "";
@@ -138,7 +139,7 @@
 
 .locationLabel {
   margin: 0 2rem 0.3rem 0;
-  color: #00e51b;
+  color: var(--color-accent);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -152,7 +153,7 @@
 }
 
 .mapLink {
-  color: #00e51b;
+  color: var(--color-accent);
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: underline;
@@ -161,7 +162,7 @@
 
 .mapLink:focus-visible {
   border-radius: 0.15rem;
-  outline: 2px solid #00e51b;
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -173,7 +174,7 @@
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 1px solid rgb(0 229 27 / 42%);
+  border: 1px solid var(--color-border);
   border-radius: 0.4rem;
   background: transparent;
   color: #fff;
@@ -185,12 +186,12 @@
 
 .closeInfo:hover,
 .closeInfo:focus-visible {
-  border-color: #00e51b;
-  color: #00e51b;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .closeInfo:focus-visible {
-  outline: 2px solid #00e51b;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -210,13 +211,13 @@
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 3px solid #050706;
+  border: 3px solid #0c100c;
   border-radius: 50%;
-  background: #00e51b;
-  color: #050706;
+  background: var(--color-accent);
+  color: #0b0e0b;
   font-size: 0.875rem;
   font-weight: 700;
-  box-shadow: 0 0 1rem rgb(0 229 27 / 45%);
+  box-shadow: 0 0.25rem 0.8rem rgb(0 0 0 / 35%);
   cursor: pointer;
   font-family: inherit;
   padding: 0;
