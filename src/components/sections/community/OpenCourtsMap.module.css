@@ -8,6 +8,42 @@
   background: #050706;
 }
 
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(0 229 27 / 42%);
+  border-radius: 0.6rem;
+  background: #050706;
+  color: #e7ece8;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.legendNumber {
+  display: grid;
+  flex: 0 0 1.8rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #00e51b;
+  color: #050706;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
 .map {
   display: block;
   width: 100%;

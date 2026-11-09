@@ -34,9 +34,18 @@ type CourtLocation = {
 }
 
 const locations: CourtLocation[] = [
-  { name: "Площадка 1", coordinates: [29.922566, 59.877646] },
-  { name: "Площадка 2", coordinates: [30.380596, 59.731989] },
-  { name: "Площадка 3", coordinates: [30.474143, 59.733888] },
+  {
+    name: "Санкт-Петербургский проспект, 8/9АБ",
+    coordinates: [29.922566, 59.877646],
+  },
+  {
+    name: "Пушкин, Кузьминское шоссе, 66Д",
+    coordinates: [30.380596, 59.731989],
+  },
+  {
+    name: "Славянка, Муромская улица, 2",
+    coordinates: [30.474143, 59.733888],
+  },
 ]
 
 const mapCenter: Coordinates = [
@@ -171,39 +180,51 @@ function OpenCourtsMap() {
   }, [apiKey, retryCount])
 
   return (
-    <div className={styles.container}>
-      {loadError && useEmbedFallback && (
-        <div className={styles.message} role={loadError ? "alert" : "status"}>
-          <p>{loadError} Показана встроенная карта.</p>
-          <button
-            className={styles.retry}
-            type="button"
-            onClick={() => {
-              setLoadError("")
-              setUseEmbedFallback(false)
-              setRetryCount((count) => count + 1)
-            }}
-          >
-            Повторить загрузку API
-          </button>
-        </div>
-      )}
-      {useEmbedFallback ? (
-        <iframe
-          className={styles.map}
-          src={`https://yandex.ru/map-widget/v1/?${embedParameters.toString()}`}
-          title="Карта открытых площадок Escobar Gaming"
-          loading="lazy"
-          allowFullScreen
-        />
-      ) : (
-        <div
-          ref={containerRef}
-          className={styles.map}
-          aria-label="Карта открытых площадок Escobar Gaming"
-        />
-      )}
-    </div>
+    <>
+      <div className={styles.container}>
+        {loadError && useEmbedFallback && (
+          <div className={styles.message} role="alert">
+            <p>{loadError} Показана встроенная карта.</p>
+            <button
+              className={styles.retry}
+              type="button"
+              onClick={() => {
+                setLoadError("")
+                setUseEmbedFallback(false)
+                setRetryCount((count) => count + 1)
+              }}
+            >
+              Повторить загрузку API
+            </button>
+          </div>
+        )}
+        {useEmbedFallback ? (
+          <iframe
+            className={styles.map}
+            src={`https://yandex.ru/map-widget/v1/?${embedParameters.toString()}`}
+            title="Карта открытых площадок Escobar Gaming"
+            loading="lazy"
+            allowFullScreen
+          />
+        ) : (
+          <div
+            ref={containerRef}
+            className={styles.map}
+            aria-label="Карта открытых площадок Escobar Gaming"
+          />
+        )}
+      </div>
+      <ol className={styles.legend} aria-label="Адреса площадок на карте">
+        {locations.map(({ name }, index) => (
+          <li className={styles.legendItem} key={name}>
+            <span className={styles.legendNumber} aria-hidden="true">
+              {index + 1}
+            </span>
+            <span>{name}</span>
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
 
