@@ -1,0 +1,297 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid rgb(0 229 27 / 22%);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgb(0 229 27 / 9%), transparent 34%),
+    repeating-linear-gradient(
+      132deg,
+      transparent 0,
+      transparent 8rem,
+      rgb(0 229 27 / 3%) 8.1rem,
+      transparent 8.25rem
+    ),
+    #080b09;
+}
+
+.heading {
+  margin-bottom: 1.35rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #00e51b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.featuredOffers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.85fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.overnightCard,
+.specialCard,
+.rewardCard {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(0 229 27 / 72%);
+  border-radius: 0.75rem;
+  background: #050706;
+}
+
+.overnightCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.offerHeading {
+  display: flex;
+  min-height: 4rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  background: #00e51b;
+  color: #050806;
+}
+
+.offerHeading h3,
+.specialCard h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.offerHeading p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+}
+
+.dayBadge {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgb(5 8 6 / 32%);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.rateTable {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.35rem 0.65rem 0.2rem;
+}
+
+.rateHeader,
+.rateRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(4rem, 0.8fr));
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rateHeader {
+  flex: 0 0 1.8rem;
+  min-height: 1.8rem;
+  color: #9aa79d;
+  font-size: 0.64rem;
+  text-align: center;
+}
+
+.rateHeader span:first-child {
+  text-align: left;
+}
+
+.rateRow {
+  flex: 1;
+  min-height: 2.45rem;
+  border-top: 1px solid rgb(0 229 27 / 35%);
+  color: #00e51b;
+  font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.zone {
+  color: #e7ece8;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.specialOffers {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.specialCard {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0.65rem;
+  text-align: center;
+}
+
+.specialCard h3 {
+  color: #00e51b;
+  font-size: 0.9rem;
+}
+
+.offerDetail {
+  margin: 0.15rem 0 0.3rem;
+  color: #b7c0b9;
+  font-size: 0.7rem;
+}
+
+.offerPrice {
+  margin: 0;
+  color: #00e51b;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rewards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.rewardCard {
+  display: grid;
+  min-height: 5rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.7rem;
+  text-align: center;
+}
+
+.rewardCard h3 {
+  margin: 0;
+  color: #00e51b;
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.rewardCard p {
+  margin: 0;
+  color: #00e51b;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 800;
+}
+
+.rewardFeatured {
+  border-color: #00e51b;
+  background: linear-gradient(135deg, rgb(0 229 27 / 16%), #050706 72%);
+}
+
+.rewardFeatured p {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+}
+
+.disclaimer {
+  margin: 0.9rem 0 0;
+  color: #a4afbd;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .featuredOffers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .specialOffers {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0.55rem;
+  }
+
+  .specialCard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title price"
+      "detail price";
+    align-content: center;
+    justify-items: start;
+    column-gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    text-align: left;
+  }
+
+  .specialCard h3 {
+    grid-area: title;
+    font-size: clamp(0.75rem, 2.6vw, 0.9rem);
+  }
+
+  .offerDetail {
+    grid-area: detail;
+    margin: 0.2rem 0 0;
+    font-size: 0.72rem;
+  }
+
+  .offerPrice {
+    grid-area: price;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .section {
+    padding: 0.85rem;
+  }
+
+  .rateTable {
+    padding-inline: 0.45rem;
+  }
+
+  .rateHeader,
+  .rateRow {
+    grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(3.2rem, 0.8fr));
+    gap: 0.2rem;
+  }
+
+  .rateHeader {
+    font-size: 0.58rem;
+  }
+
+  .rateRow {
+    font-size: 0.82rem;
+  }
+
+  .zone {
+    font-size: 0.65rem;
+  }
+
+  .rewards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .rewardFeatured {
+    grid-column: 1 / -1;
+  }
+}
