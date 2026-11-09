@@ -8,6 +8,21 @@
   background: #050706;
 }
 
+.embedInfoAnchor {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-100% - 0.75rem));
+}
+
+.embedInfoAnchor .locationInfo {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+}
+
 .legend {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -19,6 +34,7 @@
 
 .legendItem {
   display: flex;
+  width: 100%;
   min-width: 0;
   align-items: center;
   gap: 0.65rem;
@@ -27,8 +43,25 @@
   border-radius: 0.6rem;
   background: #050706;
   color: #e7ece8;
+  font: inherit;
   font-size: 0.9rem;
   line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.legendItem:hover,
+.legendItem:focus-visible {
+  border-color: #00e51b;
+  background: rgb(0 229 27 / 8%);
+}
+
+.legendItem:focus-visible {
+  outline: 2px solid #00e51b;
+  outline-offset: 2px;
 }
 
 .legendNumber {
@@ -69,6 +102,98 @@
   margin: 0;
 }
 
+.locationInfo {
+  position: absolute;
+  bottom: calc(100% + 0.65rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 3rem));
+  padding: 1rem;
+  border: 1px solid rgb(0 229 27 / 72%);
+  border-radius: 0.65rem;
+  background: #080b09;
+  color: #fff;
+  transform: translateX(-50%);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 45%);
+}
+
+.locationInfo::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 0.55rem solid #00e51b;
+  border-right: 0.5rem solid transparent;
+  border-left: 0.5rem solid transparent;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.markerWrapper {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+}
+
+.locationLabel {
+  margin: 0 2rem 0.3rem 0;
+  color: #00e51b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.locationName {
+  margin: 0 2rem 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.mapLink {
+  color: #00e51b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.mapLink:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid #00e51b;
+  outline-offset: 3px;
+}
+
+.closeInfo {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgb(0 229 27 / 42%);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeInfo:hover,
+.closeInfo:focus-visible {
+  border-color: #00e51b;
+  color: #00e51b;
+}
+
+.closeInfo:focus-visible {
+  outline: 2px solid #00e51b;
+  outline-offset: 2px;
+}
+
 .retry {
   margin-top: 0.75rem;
   padding: 0.45rem 0.7rem;
@@ -92,4 +217,20 @@
   font-size: 0.875rem;
   font-weight: 700;
   box-shadow: 0 0 1rem rgb(0 229 27 / 45%);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.markerSelected .marker {
+  transform: scale(1.4);
+}
+
+.marker:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }

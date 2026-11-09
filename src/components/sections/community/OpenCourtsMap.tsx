@@ -101,15 +101,94 @@ function loadYandexMapsApi(apiKey: string): Promise<YandexMapsApi> {
   return apiPromise
 }
 
+function createLocationInfo(
+  location: CourtLocation,
+  index: number,
+  onClose: () => void,
+): HTMLDivElement {
+  const info = document.createElement("div")
+  info.className = styles.locationInfo
+  info.setAttribute("role", "dialog")
+  info.setAttribute("aria-label", `Информация: площадка ${index + 1}`)
+
+  const closeButton = document.createElement("button")
+  closeButton.className = styles.closeInfo
+  closeButton.type = "button"
+  closeButton.setAttribute("aria-label", "Закрыть информацию о площадке")
+  closeButton.textContent = "×"
+  closeButton.addEventListener("click", onClose)
+
+  const label = document.createElement("p")
+  label.className = styles.locationLabel
+  label.textContent = `Площадка ${index + 1}`
+
+  const name = document.createElement("h3")
+  name.className = styles.locationName
+  name.textContent = location.name
+
+  const link = document.createElement("a")
+  link.className = styles.mapLink
+  link.href = `https://yandex.ru/maps/?text=${encodeURIComponent(location.name)}`
+  link.target = "_blank"
+  link.rel = "noreferrer"
+  link.textContent = "Открыть в Яндекс Картах"
+
+  info.append(closeButton, label, name, link)
+  return info
+}
+
+function LocationInfo({
+  location,
+  index,
+  onClose,
+}: {
+  location: CourtLocation
+  index: number
+  onClose: () => void
+}) {
+  return (
+    <aside
+      className={styles.locationInfo}
+      role="dialog"
+      aria-label={`Информация: площадка ${index + 1}`}
+      aria-live="polite"
+    >
+      <button
+        className={styles.closeInfo}
+        type="button"
+        aria-label="Закрыть информацию о площадке"
+        onClick={onClose}
+      >
+        ×
+      </button>
+      <p className={styles.locationLabel}>Площадка {index + 1}</p>
+      <h3 className={styles.locationName}>{location.name}</h3>
+      <a
+        className={styles.mapLink}
+        href={`https://yandex.ru/maps/?text=${encodeURIComponent(location.name)}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Открыть в Яндекс Картах
+      </a>
+    </aside>
+  )
+}
+
 function OpenCourtsMap() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const markerElementsRef = useRef<HTMLDivElement[]>([])
+  const selectedLocationRef = useRef<CourtLocation | null>(null)
   const apiKey = import.meta.env.VITE_YANDEX_MAPS_API_KEY
   const [loadError, setLoadError] = useState("")
   const [retryCount, setRetryCount] = useState(0)
   const [useEmbedFallback, setUseEmbedFallback] = useState(!apiKey)
+  const [selectedLocation, setSelectedLocation] =
+    useState<CourtLocation | null>(null)
+  const selectedCoordinates = selectedLocation?.coordinates ?? mapCenter
   const embedParameters = new URLSearchParams({
-    ll: `${mapCenter[0]},${mapCenter[1]}`,
-    z: "9",
+    ll: `${selectedCoordinates[0]},${selectedCoordinates[1]}`,
+    z: selectedLocation ? "14" : "10",
     l: "map",
     pt: locations
       .map(
@@ -118,6 +197,36 @@ function OpenCourtsMap() {
       )
       .join("~"),
   })
+
+  function selectLocation(location: CourtLocation, index: number) {
+    selectedLocationRef.current = location
+    setSelectedLocation(location)
+    markerElementsRef.current.forEach((element, markerIndex) => {
+      const isSelected = markerIndex === index
+      element.classList.toggle(styles.markerSelected, isSelected)
+      element
+        .querySelector("button")
+        ?.setAttribute("aria-pressed", String(isSelected))
+      const currentInfo = element.querySelector(`.${styles.locationInfo}`)
+      if (isSelected && !currentInfo) {
+        element.append(
+          createLocationInfo(location, index, clearSelection),
+        )
+      } else if (!isSelected) {
+        currentInfo?.remove()
+      }
+    })
+  }
+
+  function clearSelection() {
+    selectedLocationRef.current = null
+    setSelectedLocation(null)
+    markerElementsRef.current.forEach((element) => {
+      element.classList.remove(styles.markerSelected)
+      element.querySelector("button")?.setAttribute("aria-pressed", "false")
+      element.querySelector(`.${styles.locationInfo}`)?.remove()
+    })
+  }
 
   useEffect(() => {
     if (!apiKey) {
@@ -140,20 +249,45 @@ function OpenCourtsMap() {
 
         setUseEmbedFallback(false)
         map = new api.YMap(container, {
-          location: { center: mapCenter, zoom: 9 },
+          location: { center: mapCenter, zoom: 10 },
         })
         map.addChild(new api.YMapDefaultSchemeLayer())
         map.addChild(new api.YMapDefaultFeaturesLayer())
+        markerElementsRef.current = []
 
-        locations.forEach(({ name, coordinates }, index) => {
-          const markerElement = document.createElement("div")
+        locations.forEach((location, index) => {
+          const markerWrapper = document.createElement("div")
+          markerWrapper.className = styles.markerWrapper
+          const markerElement = document.createElement("button")
+          markerElement.type = "button"
           markerElement.className = styles.marker
           markerElement.textContent = String(index + 1)
-          markerElement.title = name
-          markerElement.setAttribute("aria-label", name)
+          markerElement.title = location.name
+          markerElement.setAttribute(
+            "aria-label",
+            `Площадка ${index + 1}: ${location.name}`,
+          )
+          markerElement.setAttribute(
+            "aria-pressed",
+            String(selectedLocationRef.current === location),
+          )
+          if (selectedLocationRef.current === location) {
+            markerWrapper.classList.add(styles.markerSelected)
+            markerWrapper.append(
+              createLocationInfo(location, index, clearSelection),
+            )
+          }
+          markerWrapper.append(markerElement)
+          markerElementsRef.current.push(markerWrapper)
+          markerElement.addEventListener("click", () =>
+            selectLocation(location, index),
+          )
 
           map?.addChild(
-            new api.YMapMarker({ coordinates }, markerElement),
+            new api.YMapMarker(
+              { coordinates: location.coordinates },
+              markerWrapper,
+            ),
           )
         })
       })
@@ -176,12 +310,22 @@ function OpenCourtsMap() {
     return () => {
       isMounted = false
       map?.destroy()
+      markerElementsRef.current = []
     }
   }, [apiKey, retryCount])
 
   return (
     <>
       <div className={styles.container}>
+        {useEmbedFallback && selectedLocation && (
+          <div className={styles.embedInfoAnchor}>
+            <LocationInfo
+              location={selectedLocation}
+              index={locations.indexOf(selectedLocation)}
+              onClose={clearSelection}
+            />
+          </div>
+        )}
         {loadError && useEmbedFallback && (
           <div className={styles.message} role="alert">
             <p>{loadError} Показана встроенная карта.</p>
@@ -215,12 +359,19 @@ function OpenCourtsMap() {
         )}
       </div>
       <ol className={styles.legend} aria-label="Адреса площадок на карте">
-        {locations.map(({ name }, index) => (
-          <li className={styles.legendItem} key={name}>
-            <span className={styles.legendNumber} aria-hidden="true">
-              {index + 1}
-            </span>
-            <span>{name}</span>
+        {locations.map((location, index) => (
+          <li key={location.name}>
+            <button
+              className={styles.legendItem}
+              type="button"
+              aria-pressed={selectedLocation === location}
+              onClick={() => selectLocation(location, index)}
+            >
+              <span className={styles.legendNumber} aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>{location.name}</span>
+            </button>
           </li>
         ))}
       </ol>
