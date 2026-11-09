@@ -1,14 +1,25 @@
 .section {
   padding: clamp(0.85rem, 2.5vw, 1.2rem);
-  border: 1px solid var(--color-border);
+  border: 1px solid rgb(0 229 27 / 22%);
   border-radius: 1rem;
-  background: var(--color-surface);
+  background:
+    radial-gradient(ellipse at 85% 10%, rgb(0 229 27 / 9%), transparent 34%),
+    repeating-linear-gradient(
+      132deg,
+      transparent 0,
+      transparent 8rem,
+      rgb(0 229 27 / 3%) 8.1rem,
+      transparent 8.25rem
+    ),
+    #080b09;
 }
 
 .title {
   margin: 0 0 1rem;
   color: #fff;
-  font-size: 1.35rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .locations {
@@ -20,9 +31,9 @@
 .location {
   min-width: 0;
   padding: 0.8rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgb(0 229 27 / 55%);
   border-radius: 0.75rem;
-  background: var(--color-surface-raised);
+  background: #050706;
 }
 
 .location {
@@ -47,7 +58,7 @@
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(0 229 27 / 65%);
+  border: 1px solid rgb(0 229 27 / 72%);
   border-radius: 0.55rem;
   background: #080b09;
 }
@@ -98,7 +109,7 @@
 }
 
 .tariffType {
-  color: #d7ddd8;
+  color: #b7c0b9;
   font-size: clamp(0.6rem, 0.95vw, 0.78rem);
   overflow-wrap: anywhere;
 }
