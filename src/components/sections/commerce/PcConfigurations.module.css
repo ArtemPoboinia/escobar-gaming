@@ -52,11 +52,38 @@
 }
 
 .locationHeader {
+  position: relative;
   padding: 0.8rem 1rem;
   border-left: 3px solid var(--color-accent);
   border-bottom: 1px solid var(--color-border);
   background: linear-gradient(110deg, #292e33, #202428 70%);
   color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.locationHeader::-webkit-details-marker {
+  display: none;
+}
+
+.locationHeader::after {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  color: var(--color-accent);
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.location[open] .locationHeader::after {
+  content: "−";
+}
+
+.locationHeader:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
 .locationHeader p {
@@ -69,6 +96,7 @@
 }
 
 .locationHeader h3 {
+  padding-right: 1.5rem;
   margin: 0;
   color: #fff;
   font-size: clamp(1rem, 2vw, 1.2rem);

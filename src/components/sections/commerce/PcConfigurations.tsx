@@ -146,11 +146,11 @@ function PcConfigurations() {
       </header>
       <div className={styles.locations}>
         {locations.map((location) => (
-          <article className={styles.location} key={location.address}>
-            <header className={styles.locationHeader}>
+          <details className={styles.location} key={location.address}>
+            <summary className={styles.locationHeader}>
               <p>Клуб Escobar Gaming</p>
               <h3>{location.address}</h3>
-            </header>
+            </summary>
 
             <div className={styles.configurationGrid}>
               {location.groups.map((configuration) => (
@@ -182,7 +182,7 @@ function PcConfigurations() {
                 ))}
               </dl>
             </section>
-          </article>
+          </details>
         ))}
       </div>
     </section>
