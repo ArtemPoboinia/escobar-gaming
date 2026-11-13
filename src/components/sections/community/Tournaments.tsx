@@ -1,4 +1,4 @@
-import styles from "../Section.module.css"
+import styles from "../Section.module.css";
 
 function Tournaments() {
   return (
@@ -11,7 +11,7 @@ function Tournaments() {
         Турниры
       </h2>
     </section>
-  )
+  );
 }
 
-export default Tournaments
+export default Tournaments;

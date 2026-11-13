@@ -1,4 +1,4 @@
-import styles from "../Section.module.css"
+import styles from "../Section.module.css";
 
 function News() {
   return (
@@ -7,7 +7,7 @@ function News() {
         Новости
       </h2>
     </section>
-  )
+  );
 }
 
-export default News
+export default News;

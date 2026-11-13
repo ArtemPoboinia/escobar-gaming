@@ -1,21 +1,21 @@
-import styles from "./Catalog.module.css"
+import styles from "./Catalog.module.css";
 
 type TariffRate = {
-  type: string
-  price: string
-}
+  type: string;
+  price: string;
+};
 
 type Tariff = {
-  title: string
-  hours: string
-  rates: TariffRate[]
-}
+  title: string;
+  hours: string;
+  rates: TariffRate[];
+};
 
 type Location = {
-  address: string
-  tariffs: Tariff[]
-  consoleTariffs: TariffRate[]
-}
+  address: string;
+  tariffs: Tariff[];
+  consoleTariffs: TariffRate[];
+};
 
 const locations: Location[] = [
   {
@@ -191,7 +191,7 @@ const locations: Location[] = [
       { type: "3 ЧАСА", price: "1290 ₽" },
     ],
   },
-]
+];
 
 function TariffCards({ tariffs }: { tariffs: Tariff[] }) {
   return tariffs.map((tariff) => (
@@ -212,7 +212,7 @@ function TariffCards({ tariffs }: { tariffs: Tariff[] }) {
         ))}
       </ul>
     </section>
-  ))
+  ));
 }
 
 function ConsoleCard({ rates }: { rates: TariffRate[] }) {
@@ -230,7 +230,7 @@ function ConsoleCard({ rates }: { rates: TariffRate[] }) {
         ))}
       </ul>
     </section>
-  )
+  );
 }
 
 function Catalog() {
@@ -256,7 +256,7 @@ function Catalog() {
         ))}
       </div>
     </section>
-  )
+  );
 }
 
-export default Catalog
+export default Catalog;

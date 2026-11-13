@@ -1,5 +1,5 @@
-import styles from "../Section.module.css"
-import OpenCourtsMap from "./OpenCourtsMap"
+import styles from "../Section.module.css";
+import OpenCourtsMap from "./OpenCourtsMap";
 
 function OpenCourts() {
   return (
@@ -13,7 +13,7 @@ function OpenCourts() {
       </h2>
       <OpenCourtsMap />
     </section>
-  )
+  );
 }
 
-export default OpenCourts
+export default OpenCourts;

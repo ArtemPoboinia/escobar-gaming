@@ -1,4 +1,4 @@
-import styles from "./CurrentPromotions.module.css"
+import styles from "./CurrentPromotions.module.css";
 
 const overnightRates = [
   { zone: "CAMP 2 ПК", weekday: "740 ₽", weekend: "790 ₽" },
@@ -6,7 +6,7 @@ const overnightRates = [
   { zone: "CAMP 5 ПК", weekday: "700 ₽", weekend: "730 ₽" },
   { zone: "ZONA 1", weekday: "610 ₽", weekend: "660 ₽" },
   { zone: "ZONA 2", weekday: "590 ₽", weekend: "640 ₽" },
-]
+];
 
 const specialOffers = [
   { title: "Утро: 3 часа", detail: "09:00 – 12:00", price: "250 ₽" },
@@ -16,13 +16,13 @@ const specialOffers = [
     detail: "Воскресенье – понедельник",
     price: "350 ₽",
   },
-]
+];
 
 const rewards = [
   { title: "Деньги за отзыв", amount: "50–100 ₽" },
   { title: "Деньги за друга", amount: "50–100 ₽" },
   { title: "В день рождения", amount: "2× депозит", featured: true },
-]
+];
 
 function CurrentPromotions() {
   return (
@@ -66,7 +66,10 @@ function CurrentPromotions() {
 
         <div className={styles.specialOffers}>
           {specialOffers.map((offer) => (
-            <article className={styles.specialCard} key={`${offer.title}-${offer.detail}`}>
+            <article
+              className={styles.specialCard}
+              key={`${offer.title}-${offer.detail}`}
+            >
               <h3>{offer.title}</h3>
               <p className={styles.offerDetail}>{offer.detail}</p>
               <p className={styles.offerPrice}>{offer.price}</p>
@@ -91,7 +94,7 @@ function CurrentPromotions() {
         Уточняй условия акций у администратора
       </p>
     </section>
-  )
+  );
 }
 
-export default CurrentPromotions
+export default CurrentPromotions;

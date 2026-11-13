@@ -1,23 +1,24 @@
-import styles from "./PcConfigurations.module.css"
+import { useState } from "react";
+import styles from "./PcConfigurations.module.css";
 
 type Equipment = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 type ConfigurationGroup = {
-  name: string
-  equipment: Equipment[]
-}
+  name: string;
+  equipment: Equipment[];
+};
 
 type ConfigurationLocation = {
-  address: string
-  groups: ConfigurationGroup[]
+  address: string;
+  groups: ConfigurationGroup[];
   additionalComponents: {
-    title: string
-    items: Equipment[]
-  }
-}
+    title: string;
+    items: Equipment[];
+  };
+};
 
 const locations: ConfigurationLocation[] = [
   {
@@ -67,7 +68,10 @@ const locations: ConfigurationLocation[] = [
           { label: "Материнская плата", value: "ASRock B650M Pro RS" },
           { label: "Видеокарта", value: "Palit Infinity 3 GeForce RTX 5060" },
           { label: "Процессор", value: "AMD Ryzen 5 7600X OEM" },
-          { label: "Оперативная память", value: "Kingston Fury Beast Black, 16 ГБ" },
+          {
+            label: "Оперативная память",
+            value: "Kingston Fury Beast Black, 16 ГБ",
+          },
           { label: "Монитор", value: "TCL 25G64, IPS, 300 Гц" },
         ],
       },
@@ -129,7 +133,73 @@ const locations: ConfigurationLocation[] = [
       ],
     },
   },
-]
+];
+
+function ConfigurationLocationCard({
+  location,
+  index,
+}: {
+  location: ConfigurationLocation;
+  index: number;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const contentId = `pc-configuration-${index}`;
+
+  return (
+    <article className={styles.location}>
+      <button
+        className={styles.locationHeader}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={contentId}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        <p>Клуб Escobar Gaming</p>
+        <h3>{location.address}</h3>
+      </button>
+
+      <div
+        className={styles.locationContent}
+        id={contentId}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <div className={styles.locationContentInner}>
+          <div className={styles.configurationGrid}>
+            {location.groups.map((configuration) => (
+              <section
+                className={styles.configurationCard}
+                key={configuration.name}
+              >
+                <h4>{configuration.name}</h4>
+                <dl className={styles.equipmentList}>
+                  {configuration.equipment.map((item) => (
+                    <div className={styles.equipmentItem} key={item.label}>
+                      <dt>{item.label}</dt>
+                      <dd>{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+
+          <section className={styles.sharedCard}>
+            <h4>{location.additionalComponents.title}</h4>
+            <dl className={styles.sharedList}>
+              {location.additionalComponents.items.map((item) => (
+                <div className={styles.equipmentItem} key={item.label}>
+                  <dt>{item.label}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 function PcConfigurations() {
   return (
@@ -145,48 +215,16 @@ function PcConfigurations() {
         </h2>
       </header>
       <div className={styles.locations}>
-        {locations.map((location) => (
-          <details className={styles.location} key={location.address}>
-            <summary className={styles.locationHeader}>
-              <p>Клуб Escobar Gaming</p>
-              <h3>{location.address}</h3>
-            </summary>
-
-            <div className={styles.configurationGrid}>
-              {location.groups.map((configuration) => (
-                <section
-                  className={styles.configurationCard}
-                  key={configuration.name}
-                >
-                  <h4>{configuration.name}</h4>
-                  <dl className={styles.equipmentList}>
-                    {configuration.equipment.map((item) => (
-                      <div className={styles.equipmentItem} key={item.label}>
-                        <dt>{item.label}</dt>
-                        <dd>{item.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              ))}
-            </div>
-
-            <section className={styles.sharedCard}>
-              <h4>{location.additionalComponents.title}</h4>
-              <dl className={styles.sharedList}>
-                {location.additionalComponents.items.map((item) => (
-                  <div className={styles.equipmentItem} key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </details>
+        {locations.map((location, index) => (
+          <ConfigurationLocationCard
+            location={location}
+            index={index}
+            key={location.address}
+          />
         ))}
       </div>
     </section>
-  )
+  );
 }
 
-export default PcConfigurations
+export default PcConfigurations;

@@ -1,37 +1,37 @@
-import { useEffect, useRef, useState } from "react"
-import styles from "./OpenCourtsMap.module.css"
+import { useEffect, useRef, useState } from "react";
+import styles from "./OpenCourtsMap.module.css";
 
-type Coordinates = [number, number]
+type Coordinates = [number, number];
 
 type YandexMap = {
-  addChild: (child: unknown) => void
-  destroy: () => void
-}
+  addChild: (child: unknown) => void;
+  destroy: () => void;
+};
 
 type YandexMapsApi = {
-  ready: Promise<void>
+  ready: Promise<void>;
   YMap: new (
     container: HTMLElement,
     options: { location: { center: Coordinates; zoom: number } },
-  ) => YandexMap
-  YMapDefaultSchemeLayer: new () => unknown
-  YMapDefaultFeaturesLayer: new () => unknown
+  ) => YandexMap;
+  YMapDefaultSchemeLayer: new () => unknown;
+  YMapDefaultFeaturesLayer: new () => unknown;
   YMapMarker: new (
     options: { coordinates: Coordinates },
     element: HTMLElement,
-  ) => unknown
-}
+  ) => unknown;
+};
 
 declare global {
   interface Window {
-    ymaps3?: YandexMapsApi
+    ymaps3?: YandexMapsApi;
   }
 }
 
 type CourtLocation = {
-  name: string
-  coordinates: Coordinates
-}
+  name: string;
+  coordinates: Coordinates;
+};
 
 const locations: CourtLocation[] = [
   {
@@ -46,7 +46,7 @@ const locations: CourtLocation[] = [
     name: "Славянка, Муромская улица, 2",
     coordinates: [30.474143, 59.733888],
   },
-]
+];
 
 const mapCenter: Coordinates = [
   (Math.min(...locations.map(({ coordinates }) => coordinates[0])) +
@@ -55,50 +55,50 @@ const mapCenter: Coordinates = [
   (Math.min(...locations.map(({ coordinates }) => coordinates[1])) +
     Math.max(...locations.map(({ coordinates }) => coordinates[1]))) /
     2,
-]
+];
 
-let apiPromise: Promise<YandexMapsApi> | undefined
+let apiPromise: Promise<YandexMapsApi> | undefined;
 
 function loadYandexMapsApi(apiKey: string): Promise<YandexMapsApi> {
   if (window.ymaps3) {
-    return window.ymaps3.ready.then(() => window.ymaps3!)
+    return window.ymaps3.ready.then(() => window.ymaps3!);
   }
 
   if (!apiPromise) {
     const request = new Promise<YandexMapsApi>((resolve, reject) => {
-      const script = document.createElement("script")
+      const script = document.createElement("script");
       const parameters = new URLSearchParams({
         apikey: apiKey,
         lang: "ru_RU",
-      })
+      });
 
-      script.src = `https://api-maps.yandex.ru/v3/?${parameters.toString()}`
-      script.async = true
+      script.src = `https://api-maps.yandex.ru/v3/?${parameters.toString()}`;
+      script.async = true;
       script.onload = () => {
-        const api = window.ymaps3
+        const api = window.ymaps3;
         if (!api) {
-          reject(new Error("Yandex Maps API не загрузился"))
-          return
+          reject(new Error("Yandex Maps API не загрузился"));
+          return;
         }
 
-        api.ready.then(() => resolve(api), reject)
-      }
+        api.ready.then(() => resolve(api), reject);
+      };
       script.onerror = () =>
         reject(
           new Error(
             "Браузер не смог загрузить скрипт Яндекс Карт. Запрос мог быть заблокирован сетью, расширением браузера или настройками API-ключа.",
           ),
-        )
-      document.head.append(script)
-    })
+        );
+      document.head.append(script);
+    });
 
     apiPromise = request.catch((error: unknown) => {
-      apiPromise = undefined
-      throw error
-    })
+      apiPromise = undefined;
+      throw error;
+    });
   }
 
-  return apiPromise
+  return apiPromise;
 }
 
 function createLocationInfo(
@@ -106,35 +106,35 @@ function createLocationInfo(
   index: number,
   onClose: () => void,
 ): HTMLDivElement {
-  const info = document.createElement("div")
-  info.className = styles.locationInfo
-  info.setAttribute("role", "dialog")
-  info.setAttribute("aria-label", `Информация: площадка ${index + 1}`)
+  const info = document.createElement("div");
+  info.className = styles.locationInfo;
+  info.setAttribute("role", "dialog");
+  info.setAttribute("aria-label", `Информация: площадка ${index + 1}`);
 
-  const closeButton = document.createElement("button")
-  closeButton.className = styles.closeInfo
-  closeButton.type = "button"
-  closeButton.setAttribute("aria-label", "Закрыть информацию о площадке")
-  closeButton.textContent = "×"
-  closeButton.addEventListener("click", onClose)
+  const closeButton = document.createElement("button");
+  closeButton.className = styles.closeInfo;
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", "Закрыть информацию о площадке");
+  closeButton.textContent = "×";
+  closeButton.addEventListener("click", onClose);
 
-  const label = document.createElement("p")
-  label.className = styles.locationLabel
-  label.textContent = `Площадка ${index + 1}`
+  const label = document.createElement("p");
+  label.className = styles.locationLabel;
+  label.textContent = `Площадка ${index + 1}`;
 
-  const name = document.createElement("h3")
-  name.className = styles.locationName
-  name.textContent = location.name
+  const name = document.createElement("h3");
+  name.className = styles.locationName;
+  name.textContent = location.name;
 
-  const link = document.createElement("a")
-  link.className = styles.mapLink
-  link.href = `https://yandex.ru/maps/?text=${encodeURIComponent(location.name)}`
-  link.target = "_blank"
-  link.rel = "noreferrer"
-  link.textContent = "Открыть в Яндекс Картах"
+  const link = document.createElement("a");
+  link.className = styles.mapLink;
+  link.href = `https://yandex.ru/maps/?text=${encodeURIComponent(location.name)}`;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.textContent = "Открыть в Яндекс Картах";
 
-  info.append(closeButton, label, name, link)
-  return info
+  info.append(closeButton, label, name, link);
+  return info;
 }
 
 function LocationInfo({
@@ -142,9 +142,9 @@ function LocationInfo({
   index,
   onClose,
 }: {
-  location: CourtLocation
-  index: number
-  onClose: () => void
+  location: CourtLocation;
+  index: number;
+  onClose: () => void;
 }) {
   return (
     <aside
@@ -172,147 +172,142 @@ function LocationInfo({
         Открыть в Яндекс Картах
       </a>
     </aside>
-  )
+  );
 }
 
 function OpenCourtsMap() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const markerElementsRef = useRef<HTMLDivElement[]>([])
-  const selectedLocationRef = useRef<CourtLocation | null>(null)
-  const apiKey = import.meta.env.VITE_YANDEX_MAPS_API_KEY
-  const [loadError, setLoadError] = useState("")
-  const [retryCount, setRetryCount] = useState(0)
-  const [useEmbedFallback, setUseEmbedFallback] = useState(!apiKey)
+  const containerRef = useRef<HTMLDivElement>(null);
+  const markerElementsRef = useRef<HTMLDivElement[]>([]);
+  const selectedLocationRef = useRef<CourtLocation | null>(null);
+  const apiKey = import.meta.env.VITE_YANDEX_MAPS_API_KEY;
+  const [loadError, setLoadError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
+  const [useEmbedFallback, setUseEmbedFallback] = useState(!apiKey);
   const [selectedLocation, setSelectedLocation] =
-    useState<CourtLocation | null>(null)
-  const selectedCoordinates = selectedLocation?.coordinates ?? mapCenter
+    useState<CourtLocation | null>(null);
+  const selectedCoordinates = selectedLocation?.coordinates ?? mapCenter;
   const embedParameters = new URLSearchParams({
     ll: `${selectedCoordinates[0]},${selectedCoordinates[1]}`,
     z: selectedLocation ? "14" : "10",
     l: "map",
     pt: locations
-      .map(
-        ({ coordinates }) =>
-          `${coordinates[0]},${coordinates[1]},pm2rdm`,
-      )
+      .map(({ coordinates }) => `${coordinates[0]},${coordinates[1]},pm2rdm`)
       .join("~"),
-  })
+  });
 
   function selectLocation(location: CourtLocation, index: number) {
-    selectedLocationRef.current = location
-    setSelectedLocation(location)
+    selectedLocationRef.current = location;
+    setSelectedLocation(location);
     markerElementsRef.current.forEach((element, markerIndex) => {
-      const isSelected = markerIndex === index
-      element.classList.toggle(styles.markerSelected, isSelected)
+      const isSelected = markerIndex === index;
+      element.classList.toggle(styles.markerSelected, isSelected);
       element
         .querySelector("button")
-        ?.setAttribute("aria-pressed", String(isSelected))
-      const currentInfo = element.querySelector(`.${styles.locationInfo}`)
+        ?.setAttribute("aria-pressed", String(isSelected));
+      const currentInfo = element.querySelector(`.${styles.locationInfo}`);
       if (isSelected && !currentInfo) {
-        element.append(
-          createLocationInfo(location, index, clearSelection),
-        )
+        element.append(createLocationInfo(location, index, clearSelection));
       } else if (!isSelected) {
-        currentInfo?.remove()
+        currentInfo?.remove();
       }
-    })
+    });
   }
 
   function clearSelection() {
-    selectedLocationRef.current = null
-    setSelectedLocation(null)
+    selectedLocationRef.current = null;
+    setSelectedLocation(null);
     markerElementsRef.current.forEach((element) => {
-      element.classList.remove(styles.markerSelected)
-      element.querySelector("button")?.setAttribute("aria-pressed", "false")
-      element.querySelector(`.${styles.locationInfo}`)?.remove()
-    })
+      element.classList.remove(styles.markerSelected);
+      element.querySelector("button")?.setAttribute("aria-pressed", "false");
+      element.querySelector(`.${styles.locationInfo}`)?.remove();
+    });
   }
 
   useEffect(() => {
     if (!apiKey) {
-      return
+      return;
     }
 
-    let isMounted = true
-    let map: YandexMap | undefined
-    const container = containerRef.current
+    let isMounted = true;
+    let map: YandexMap | undefined;
+    const container = containerRef.current;
 
     if (!container) {
-      return
+      return;
     }
 
     loadYandexMapsApi(apiKey)
       .then((api) => {
         if (!isMounted) {
-          return
+          return;
         }
 
-        setUseEmbedFallback(false)
+        setUseEmbedFallback(false);
         map = new api.YMap(container, {
           location: { center: mapCenter, zoom: 10 },
-        })
-        map.addChild(new api.YMapDefaultSchemeLayer())
-        map.addChild(new api.YMapDefaultFeaturesLayer())
-        markerElementsRef.current = []
+        });
+        map.addChild(new api.YMapDefaultSchemeLayer());
+        map.addChild(new api.YMapDefaultFeaturesLayer());
+        markerElementsRef.current = [];
 
         locations.forEach((location, index) => {
-          const markerWrapper = document.createElement("div")
-          markerWrapper.className = styles.markerWrapper
-          const markerElement = document.createElement("button")
-          markerElement.type = "button"
-          markerElement.className = styles.marker
-          markerElement.textContent = String(index + 1)
-          markerElement.title = location.name
+          const markerWrapper = document.createElement("div");
+          markerWrapper.className = styles.markerWrapper;
+          const markerElement = document.createElement("button");
+          markerElement.type = "button";
+          markerElement.className = styles.marker;
+          markerElement.textContent = String(index + 1);
+          markerElement.title = location.name;
           markerElement.setAttribute(
             "aria-label",
             `Площадка ${index + 1}: ${location.name}`,
-          )
+          );
           markerElement.setAttribute(
             "aria-pressed",
             String(selectedLocationRef.current === location),
-          )
+          );
           if (selectedLocationRef.current === location) {
-            markerWrapper.classList.add(styles.markerSelected)
+            markerWrapper.classList.add(styles.markerSelected);
             markerWrapper.append(
               createLocationInfo(location, index, clearSelection),
-            )
+            );
           }
-          markerWrapper.append(markerElement)
-          markerElementsRef.current.push(markerWrapper)
+          markerWrapper.append(markerElement);
+          markerElementsRef.current.push(markerWrapper);
           markerElement.addEventListener("click", () =>
             selectLocation(location, index),
-          )
+          );
 
           map?.addChild(
             new api.YMapMarker(
               { coordinates: location.coordinates },
               markerWrapper,
             ),
-          )
-        })
+          );
+        });
       })
       .catch((error: unknown) => {
         if (isMounted) {
-          console.error("Не удалось инициализировать карту Яндекс", error)
+          console.error("Не удалось инициализировать карту Яндекс", error);
           const isScriptLoadError =
             error instanceof Error &&
-            error.message.startsWith("Браузер не смог загрузить скрипт")
+            error.message.startsWith("Браузер не смог загрузить скрипт");
 
           setLoadError(
             isScriptLoadError
               ? "Не загрузился скрипт Яндекс Карт. Проверьте доступ к api-maps.yandex.ru, блокировщик браузера и разрешённые домены ключа (localhost и 127.0.0.1 для разработки)."
               : "Яндекс Картам не удалось запуститься. Проверьте, что ключ выдан для JavaScript API и разрешает домен текущего сайта.",
-          )
-          setUseEmbedFallback(true)
+          );
+          setUseEmbedFallback(true);
         }
-      })
+      });
 
     return () => {
-      isMounted = false
-      map?.destroy()
-      markerElementsRef.current = []
-    }
-  }, [apiKey, retryCount])
+      isMounted = false;
+      map?.destroy();
+      markerElementsRef.current = [];
+    };
+  }, [apiKey, retryCount]);
 
   return (
     <>
@@ -333,9 +328,9 @@ function OpenCourtsMap() {
               className={styles.retry}
               type="button"
               onClick={() => {
-                setLoadError("")
-                setUseEmbedFallback(false)
-                setRetryCount((count) => count + 1)
+                setLoadError("");
+                setUseEmbedFallback(false);
+                setRetryCount((count) => count + 1);
               }}
             >
               Повторить загрузку API
@@ -376,7 +371,7 @@ function OpenCourtsMap() {
         ))}
       </ol>
     </>
-  )
+  );
 }
 
-export default OpenCourtsMap
+export default OpenCourtsMap;
