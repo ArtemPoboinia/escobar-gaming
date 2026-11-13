@@ -31,6 +31,34 @@
   gap: 0.65rem;
 }
 
+.additionalReviews {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 320ms ease,
+    opacity 240ms ease;
+}
+
+.additionalReviews[aria-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.additionalReviewsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.additionalReviewsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
 .reviewCard {
   min-width: 0;
   padding: 0.85rem;
@@ -39,8 +67,7 @@
   background: #181b1f;
   transition:
     border-color 160ms ease,
-    background-color 160ms ease,
-    transform 160ms ease;
+    background-color 160ms ease;
 }
 
 .reviewHeader {
@@ -176,18 +203,25 @@
   .reviewCard:hover {
     border-color: var(--color-border-accent);
     background: #1d2226;
-    transform: translateY(-2px);
   }
 }
 
 @media (max-width: 700px) {
-  .reviewGrid {
+  .reviewGrid,
+  .additionalReviewsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 480px) {
-  .reviewGrid {
+  .reviewGrid,
+  .additionalReviewsGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .additionalReviews {
+    transition: none;
   }
 }

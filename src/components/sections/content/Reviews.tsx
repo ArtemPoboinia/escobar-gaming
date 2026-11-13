@@ -14,11 +14,33 @@ const reviewExamples = [
   { id: 6 },
 ]
 
+function ReviewCard() {
+  return (
+    <article className={styles.reviewCard}>
+      <header className={styles.reviewHeader}>
+        <span className={styles.avatar} aria-hidden="true">
+          Г
+        </span>
+        <div className={styles.reviewer}>
+          <h3>Имя гостя</h3>
+          <p>Дата отзыва</p>
+        </div>
+        <span className={styles.source}>Яндекс Карты</span>
+      </header>
+      <p className={styles.stars} aria-label="Пример отображения оценки">
+        ★★★★★
+      </p>
+      <p className={styles.reviewText}>
+        Здесь будет текст реального отзыва посетителя клуба.
+      </p>
+    </article>
+  )
+}
+
 function Reviews() {
   const [showAllReviews, setShowAllReviews] = useState(false)
-  const visibleReviews = showAllReviews
-    ? reviewExamples
-    : reviewExamples.slice(0, visibleReviewsCount)
+  const initialReviews = reviewExamples.slice(0, visibleReviewsCount)
+  const additionalReviews = reviewExamples.slice(visibleReviewsCount)
 
   return (
     <section
@@ -37,26 +59,23 @@ function Reviews() {
       </header>
 
       <div className={styles.reviewGrid} id="reviews-list">
-        {visibleReviews.map((review) => (
-          <article className={styles.reviewCard} key={review.id}>
-            <header className={styles.reviewHeader}>
-              <span className={styles.avatar} aria-hidden="true">
-                Г
-              </span>
-              <div className={styles.reviewer}>
-                <h3>Имя гостя</h3>
-                <p>Дата отзыва</p>
-              </div>
-              <span className={styles.source}>Яндекс Карты</span>
-            </header>
-            <p className={styles.stars} aria-label="Пример отображения оценки">
-              ★★★★★
-            </p>
-            <p className={styles.reviewText}>
-              Здесь будет текст реального отзыва посетителя клуба.
-            </p>
-          </article>
+        {initialReviews.map((review) => (
+          <ReviewCard key={review.id} />
         ))}
+        <div
+          className={styles.additionalReviews}
+          aria-expanded={showAllReviews}
+          aria-hidden={!showAllReviews}
+          inert={!showAllReviews}
+        >
+          <div className={styles.additionalReviewsInner}>
+            <div className={styles.additionalReviewsGrid}>
+              {additionalReviews.map((review) => (
+                <ReviewCard key={review.id} />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className={styles.actions}>
