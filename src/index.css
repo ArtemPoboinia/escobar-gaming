@@ -57,11 +57,10 @@ body::before {
       transparent 67.8%
     );
   background-size: 100% 200%;
-  background-position: center var(--page-scroll-progress, 0%);
+  background-position: center center;
   background-repeat: no-repeat;
   content: "";
   pointer-events: none;
-  transition: background-position 120ms ease-out;
 }
 
 #root {
@@ -94,9 +93,5 @@ html {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  body::before {
-    background-position: center 50%;
   }
 }
