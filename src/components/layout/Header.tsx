@@ -1,4 +1,4 @@
-import brandIcon from "../../EscobarGaming_V5.svg"
+import brandIcon from "../../EscobarGaming_V5_BLACK.svg"
 import styles from "./Header.module.css"
 
 function Header() {
