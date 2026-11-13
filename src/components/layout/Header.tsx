@@ -3,7 +3,7 @@ import styles from "./Header.module.css"
 
 function Header() {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} id="top">
       <div className={styles.brand}>
         <span className={styles.brandIcon} aria-hidden="true">
           <img className={styles.brandImage} src={brandIcon} alt="" />

@@ -53,6 +53,16 @@ const socialLinks = [
   },
 ];
 
+const footerLinks = [
+  { label: "Каталог", href: "#catalog" },
+  { label: "Акции", href: "#current-promotions" },
+  { label: "Конфигурации ПК", href: "#pc-configurations" },
+  { label: "Отзывы", href: "#reviews" },
+  { label: "Контакты", href: "#contacts" },
+];
+
+const currentYear = new Date().getFullYear();
+
 function Footer() {
   return (
     <footer className={styles.footer}>
@@ -63,23 +73,40 @@ function Footer() {
           </span>
           <h2 className={styles.title}>Escobar Gaming</h2>
         </div>
-        <nav className={styles.socialLinks} aria-label="Социальные сети">
-          {socialLinks.map((link) => (
-            <a
-              className={styles.socialLink}
-              href={link.href}
-              key={link.name}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={link.name}
-              title={link.name}
-            >
-              {link.icon}
-            </a>
-          ))}
-        </nav>
+        <div className={styles.socialGroup}>
+          <span className={styles.socialLabel}>Мы в соцсетях</span>
+          <nav className={styles.socialLinks} aria-label="Социальные сети">
+            {socialLinks.map((link) => (
+              <a
+                className={styles.socialLink}
+                href={link.href}
+                key={link.name}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={link.name}
+                title={link.name}
+              >
+                {link.icon}
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
-      <p className={styles.copyright}>© Escobar Gaming</p>
+      <nav className={styles.navigation} aria-label="Навигация в подвале">
+        {footerLinks.map((link) => (
+          <a className={styles.navigationLink} href={link.href} key={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div className={styles.footerBottom}>
+        <p className={styles.copyright}>
+          © {currentYear} Escobar Gaming
+        </p>
+        <a className={styles.backToTop} href="#top">
+          Наверх <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </footer>
   );
 }
