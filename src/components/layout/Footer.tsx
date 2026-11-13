@@ -1,4 +1,4 @@
-import brandIcon from "../../EscobarGaming_V5_BLACK.svg";
+import brandIcon from "../../assets/brand/EscobarGaming_V5_BLACK.svg";
 import styles from "./Footer.module.css";
 
 const socialLinks = [

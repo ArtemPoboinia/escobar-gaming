@@ -1,4 +1,4 @@
-import brandIcon from "../../EscobarGaming_V5_BLACK.svg"
+import brandIcon from "../../assets/brand/EscobarGaming_V5_BLACK.svg"
 import styles from "./Header.module.css"
 
 function Header() {
@@ -18,7 +18,6 @@ function Header() {
         <a className={styles.link} href="#catalog">Каталог</a>
         <a className={styles.link} href="#current-promotions">Актуальные акции</a>
         <a className={styles.link} href="#pc-configurations">Конфигурации ПК</a>
-        <a className={styles.link} href="#tournaments">Турниры</a>
         <a className={styles.link} href="#open-courts">Открытые площадки</a>
         <a className={styles.link} href="#gallery">Галерея</a>
         <a className={styles.link} href="#reviews">Отзывы</a>

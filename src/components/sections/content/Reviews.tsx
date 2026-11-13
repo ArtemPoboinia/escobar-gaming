@@ -31,7 +31,7 @@ function ReviewCard() {
         ★★★★★
       </p>
       <p className={styles.reviewText}>
-        Здесь будет текст реального отзыва посетителя клуба.
+        текст отзыва
       </p>
     </article>
   )
@@ -55,7 +55,6 @@ function Reviews() {
             Отзывы
           </h2>
         </div>
-        <span className={styles.demoBadge}>Пример макета</span>
       </header>
 
       <div className={styles.reviewGrid} id="reviews-list">
@@ -101,10 +100,6 @@ function Reviews() {
         </a>
       </div>
 
-      <p className={styles.disclaimer}>
-        Демонстрационный макет: замените карточки реальными отзывами и укажите
-        ссылку на карточку клуба в Яндекс Картах.
-      </p>
     </section>
   )
 }
