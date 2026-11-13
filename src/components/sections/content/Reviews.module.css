@@ -1,0 +1,193 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  color: var(--color-accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.demoBadge {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--color-border-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.reviewCard {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background: #181b1f;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.reviewHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #292e33;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.reviewer {
+  min-width: 0;
+}
+
+.reviewer h3 {
+  overflow: hidden;
+  margin: 0;
+  color: #f2f4f5;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviewer p {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.source {
+  margin-left: auto;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.stars {
+  margin: 0.75rem 0 0.35rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.reviewText {
+  min-height: 3.2em;
+  margin: 0;
+  color: #c3c9ce;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.disclaimer {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.moreButton,
+.yandexButton {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-border-accent);
+  border-radius: 0.55rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.moreButton {
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.yandexButton {
+  background: var(--color-accent);
+  color: #171a1d;
+}
+
+.moreButton:hover,
+.moreButton:focus-visible {
+  background: #22262a;
+}
+
+.yandexButton:hover,
+.yandexButton:focus-visible {
+  border-color: var(--color-accent);
+  background: #ffd84a;
+}
+
+.moreButton:focus-visible,
+.yandexButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .reviewCard:hover {
+    border-color: var(--color-border-accent);
+    background: #1d2226;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 700px) {
+  .reviewGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .reviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
