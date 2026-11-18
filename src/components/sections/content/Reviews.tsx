@@ -1,9 +1,9 @@
-import { useState } from "react"
-import sectionStyles from "../Section.module.css"
-import styles from "./Reviews.module.css"
+import { useState } from "react";
+import sectionStyles from "../Section.module.css";
+import styles from "./Reviews.module.css";
 
-const yandexMapsUrl = "https://yandex.ru/maps/"
-const visibleReviewsCount = 3
+const yandexMapsUrl = "https://yandex.ru/maps/";
+const visibleReviewsCount = 3;
 
 const reviewExamples = [
   { id: 1 },
@@ -12,7 +12,7 @@ const reviewExamples = [
   { id: 4 },
   { id: 5 },
   { id: 6 },
-]
+];
 
 function ReviewCard() {
   return (
@@ -30,17 +30,15 @@ function ReviewCard() {
       <p className={styles.stars} aria-label="Пример отображения оценки">
         ★★★★★
       </p>
-      <p className={styles.reviewText}>
-        текст отзыва
-      </p>
+      <p className={styles.reviewText}>текст отзыва</p>
     </article>
-  )
+  );
 }
 
 function Reviews() {
-  const [showAllReviews, setShowAllReviews] = useState(false)
-  const initialReviews = reviewExamples.slice(0, visibleReviewsCount)
-  const additionalReviews = reviewExamples.slice(visibleReviewsCount)
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const initialReviews = reviewExamples.slice(0, visibleReviewsCount);
+  const additionalReviews = reviewExamples.slice(visibleReviewsCount);
 
   return (
     <section
@@ -99,9 +97,8 @@ function Reviews() {
           <span aria-hidden="true">↗</span>
         </a>
       </div>
-
     </section>
-  )
+  );
 }
 
-export default Reviews
+export default Reviews;
