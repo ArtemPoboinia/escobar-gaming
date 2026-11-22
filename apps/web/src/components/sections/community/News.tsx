@@ -1,15 +1,50 @@
-import { useEffect, useRef, useState } from "react"
+import { type KeyboardEvent, type TouchEvent, useEffect, useRef, useState } from "react"
 import sectionStyles from "../Section.module.css"
 import styles from "./News.module.css"
-import { getNews } from "../../../api"
+import { getNews, type NewsItem } from "../../../api"
 import { useSanity } from "../../../useSanity"
 import { urlFor } from "../../../sanity"
 
+function formatNewsDate(date: string) {
+  return new Intl.DateTimeFormat("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${date}T00:00:00`))
+}
+
+function getNewsSummary(description: string) {
+  const characters = Array.from(description.trim().replace(/\s+/gu, " "))
+  if (characters.length <= 100) return characters.join("")
+
+  const preview = characters.slice(0, 99).join("")
+  const lastSpace = preview.lastIndexOf(" ")
+  const summary = lastSpace > 0 ? preview.slice(0, lastSpace) : preview
+  return `${summary.trimEnd()}…`
+}
+
+function getNewsImageStyle(item: NewsItem) {
+  return item.image
+    ? {
+        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 10%), rgb(23 26 29 / 85%)), url("${urlFor(item.image).width(800).height(1000).url()}")`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }
+    : undefined
+}
+
 function News() {
   const newsTrackRef = useRef<HTMLDivElement>(null)
+  const newsDialogRef = useRef<HTMLDialogElement>(null)
+  const touchStartXRef = useRef<number | null>(null)
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(true)
+  const [selectedNewsIndex, setSelectedNewsIndex] = useState<number | null>(null)
   const { data: newsItems, loading, error } = useSanity(getNews)
+  const items = newsItems ?? []
+  const selectedNews =
+    selectedNewsIndex === null ? null : items[selectedNewsIndex] ?? null
+  const isNewsDialogOpen = selectedNews !== null
 
   function updateScrollControls() {
     const track = newsTrackRef.current
@@ -37,9 +72,70 @@ function News() {
     })
   }
 
+  function navigateNews(direction: -1 | 1) {
+    setSelectedNewsIndex((currentIndex) => {
+      if (currentIndex === null) return currentIndex
+      return Math.max(0, Math.min(items.length - 1, currentIndex + direction))
+    })
+  }
+
+  function handleDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      navigateNews(-1)
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault()
+      navigateNews(1)
+    }
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDialogElement>) {
+    touchStartXRef.current = event.changedTouches[0]?.clientX ?? null
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDialogElement>) {
+    const startX = touchStartXRef.current
+    touchStartXRef.current = null
+    if (startX === null) return
+
+    const distance = event.changedTouches[0].clientX - startX
+    if (distance > 50) navigateNews(-1)
+    if (distance < -50) navigateNews(1)
+  }
+
   useEffect(() => {
     updateScrollControls()
   }, [newsItems])
+
+  useEffect(() => {
+    const dialog = newsDialogRef.current
+    if (!dialog) return
+
+    if (selectedNews && !dialog.open) {
+      dialog.showModal()
+    } else if (!selectedNews && dialog.open) {
+      dialog.close()
+    }
+  }, [selectedNews])
+
+  useEffect(() => {
+    if (!isNewsDialogOpen) return
+
+    const scrollPosition = window.scrollY
+    const body = document.body
+    const root = document.documentElement
+    const previousBodyOverflow = body.style.overflow
+    const previousRootOverflow = root.style.overflow
+
+    body.style.overflow = "hidden"
+    root.style.overflow = "hidden"
+
+    return () => {
+      body.style.overflow = previousBodyOverflow
+      root.style.overflow = previousRootOverflow
+      window.scrollTo(0, scrollPosition)
+    }
+  }, [isNewsDialogOpen])
 
   return (
     <section
@@ -85,31 +181,35 @@ function News() {
             <p className={styles.emptyState}>Новостей пока нет</p>
           )}
           {newsItems?.map((item) => (
-            <article className={styles.newsCard} key={item._id}>
+            <article
+              className={styles.newsCard}
+              key={item._id}
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              aria-label={`Открыть новость: ${item.title}`}
+              onClick={() => setSelectedNewsIndex(items.indexOf(item))}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault()
+                  setSelectedNewsIndex(items.indexOf(item))
+                }
+              }}
+            >
               <div
                 className={styles.newsImage}
-                style={
-                  item.image
-                    ? {
-                        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 10%), rgb(23 26 29 / 85%)), url("${urlFor(item.image).width(800).height(450).url()}")`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                      }
-                    : undefined
-                }
+                style={getNewsImageStyle(item)}
               >
                 <span className={styles.imageLabel}>{item.category}</span>
               </div>
               <div className={styles.newsContent}>
                 <time className={styles.date} dateTime={item.date}>
-                  {new Intl.DateTimeFormat("ru-RU", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  }).format(new Date(`${item.date}T00:00:00`))}
+                  {formatNewsDate(item.date)}
                 </time>
                 <h3 className={styles.newsTitle}>{item.title}</h3>
-                <p className={styles.description}>{item.description}</p>
+                <p className={styles.description}>
+                  {getNewsSummary(item.description)}
+                </p>
               </div>
             </article>
           ))}
@@ -125,6 +225,74 @@ function News() {
           →
         </button>
       </div>
+      <dialog
+        className={styles.newsDialog}
+        ref={newsDialogRef}
+        aria-labelledby="selected-news-title"
+        onClose={() => setSelectedNewsIndex(null)}
+        onKeyDown={handleDialogKeyDown}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setSelectedNewsIndex(null)
+          }
+        }}
+      >
+        {selectedNews && selectedNewsIndex !== null && (
+          <>
+            <button
+              className={styles.dialogClose}
+              type="button"
+              aria-label="Закрыть новость"
+              onClick={() => setSelectedNewsIndex(null)}
+            >
+              ×
+            </button>
+            <div className={styles.dialogLayout}>
+              <button
+                className={`${styles.sliderButton} ${styles.dialogPrevious}`}
+                type="button"
+                aria-label="Предыдущая новость"
+                onClick={() => navigateNews(-1)}
+                disabled={selectedNewsIndex === 0}
+              >
+                ←
+              </button>
+              <article className={styles.dialogArticle}>
+                <div
+                  className={styles.dialogImage}
+                  style={getNewsImageStyle(selectedNews)}
+                >
+                  <span className={styles.imageLabel}>
+                    {selectedNews.category}
+                  </span>
+                </div>
+                <div className={styles.dialogContent}>
+                  <time className={styles.date} dateTime={selectedNews.date}>
+                    {formatNewsDate(selectedNews.date)}
+                  </time>
+                  <h2 className={styles.dialogTitle} id="selected-news-title">
+                    {selectedNews.title}
+                  </h2>
+                  <p className={`${styles.description} ${styles.dialogDescription}`}>
+                    {selectedNews.details || selectedNews.description}
+                  </p>
+                </div>
+              </article>
+              <button
+                className={`${styles.sliderButton} ${styles.dialogNext}`}
+                type="button"
+                aria-label="Следующая новость"
+                onClick={() => navigateNews(1)}
+                disabled={selectedNewsIndex === items.length - 1}
+              >
+                →
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
     </section>
   )
 }

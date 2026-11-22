@@ -34,7 +34,14 @@ export const news = defineType({
       title: 'Краткое описание',
       type: 'text',
       rows: 3,
-      validation: (r) => r.required().max(200),
+      validation: (r) => r.required().max(100),
+    }),
+    defineField({
+      name: 'details',
+      title: 'Подробный текст',
+      type: 'text',
+      rows: 8,
+      description: 'Полный текст новости, отображается после открытия.',
     }),
     defineField({
       name: 'image',

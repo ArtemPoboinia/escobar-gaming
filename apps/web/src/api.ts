@@ -7,12 +7,13 @@ export interface NewsItem {
   title: string;
   date: string;
   description: string;
+  details?: string;
   image?: any;
 }
 
 export const getNews = () =>
   sanity.fetch<NewsItem[]>(
-    `*[_type == "news"] | order(date desc)[0...12]{_id, category, title, date, description, image}`,
+    `*[_type == "news"] | order(date desc)[0...12]{_id, category, title, date, description, details, image}`,
   );
 
 // ---------- Каталог ----------
