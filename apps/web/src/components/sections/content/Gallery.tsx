@@ -22,8 +22,7 @@ const galleryItems = [
 
 function Gallery() {
   const [showAllPhotos, setShowAllPhotos] = useState(false)
-  const firstRowItems = galleryItems.slice(0, 3)
-  const secondRowItems = galleryItems.slice(3, 7)
+  const initialItems = galleryItems.slice(0, 7)
   const additionalItems = galleryItems.slice(7)
 
   function renderGalleryItem(item: (typeof galleryItems)[number]) {
@@ -86,10 +85,7 @@ function Gallery() {
       </header>
 
       <div className={galleryStyles.galleryGrid}>
-        {firstRowItems.map((item) => renderGalleryItem(item))}
-      </div>
-      <div className={galleryStyles.secondRowGrid}>
-        {secondRowItems.map((item) => renderGalleryItem(item))}
+        {initialItems.map((item) => renderGalleryItem(item))}
       </div>
 
       <div

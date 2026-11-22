@@ -87,6 +87,24 @@ html {
   }
 }
 
+@media (min-width: 768px) {
+  #root {
+    width: min(100% - 2.5rem, 1160px);
+  }
+}
+
+@media (min-width: 1024px) {
+  #root {
+    width: min(100% - 3rem, 1160px);
+  }
+}
+
+@media (min-width: 1280px) {
+  #root {
+    width: min(100% - 4rem, 1160px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
