@@ -1,23 +1,15 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import sectionStyles from "../Section.module.css"
 import styles from "./News.module.css"
-
-const newsItem = {
-  category: "События",
-  date: "12 ноября 2026",
-  title: "Турнир по CS2 уже скоро",
-  description:
-    "Собирай команду и готовься к вечеру напряжённых матчей. Скоро расскажем подробности регистрации.",
-}
-const newsItems = Array.from({ length: 6 }, (_, index) => ({
-  ...newsItem,
-  id: index + 1,
-}))
+import { getNews } from "../../../api"
+import { useSanity } from "../../../useSanity"
+import { urlFor } from "../../../sanity"
 
 function News() {
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(true)
+  const { data: newsItems, loading, error } = useSanity(getNews)
 
   function updateScrollControls() {
     const track = newsTrackRef.current
@@ -44,6 +36,10 @@ function News() {
       behavior: reducedMotion ? "auto" : "smooth",
     })
   }
+
+  useEffect(() => {
+    updateScrollControls()
+  }, [newsItems])
 
   return (
     <section
@@ -79,13 +75,39 @@ function News() {
           aria-label="Новости клуба"
           tabIndex={0}
         >
-          {newsItems.map((item) => (
-            <article className={styles.newsCard} key={item.id}>
-              <div className={styles.newsImage} aria-hidden="true">
+          {loading && (
+            <p className={styles.emptyState} role="status">Загрузка новостей...</p>
+          )}
+          {!loading && error && (
+            <p className={styles.emptyState} role="alert">Не удалось загрузить новости</p>
+          )}
+          {!loading && !error && newsItems?.length === 0 && (
+            <p className={styles.emptyState}>Новостей пока нет</p>
+          )}
+          {newsItems?.map((item) => (
+            <article className={styles.newsCard} key={item._id}>
+              <div
+                className={styles.newsImage}
+                style={
+                  item.image
+                    ? {
+                        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 10%), rgb(23 26 29 / 85%)), url("${urlFor(item.image).width(800).height(450).url()}")`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }
+                    : undefined
+                }
+              >
                 <span className={styles.imageLabel}>{item.category}</span>
               </div>
               <div className={styles.newsContent}>
-                <time className={styles.date}>{item.date}</time>
+                <time className={styles.date} dateTime={item.date}>
+                  {new Intl.DateTimeFormat("ru-RU", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  }).format(new Date(`${item.date}T00:00:00`))}
+                </time>
                 <h3 className={styles.newsTitle}>{item.title}</h3>
                 <p className={styles.description}>{item.description}</p>
               </div>
