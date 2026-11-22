@@ -1,0 +1,160 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem 0.25rem 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brandIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brandIcon {
+  display: block;
+  flex: 0 0 4rem;
+  width: 4rem;
+  height: 4rem;
+  overflow: visible;
+  border-radius: 0.4rem;
+}
+
+.brandImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.55);
+}
+
+.title {
+  margin: 0;
+  color: #f6f7f8;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.socialGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgb(255 255 255 / 10%);
+}
+
+.socialLabel {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.socialLink {
+  display: grid;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  place-items: center;
+  color: var(--color-muted);
+  transition: color 160ms ease;
+}
+
+.socialLink svg {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--color-accent);
+}
+
+.socialLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.navigation {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.65rem;
+}
+
+.navigationLink,
+.backToTop {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navigationLink:hover,
+.backToTop:hover,
+.navigationLink:focus-visible,
+.backToTop:focus-visible {
+  color: var(--color-accent);
+}
+
+.navigationLink:focus-visible,
+.backToTop:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.footerBottom {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+}
+
+.copyright {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 700px) {
+  .navigation {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgb(255 255 255 / 6%);
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+  }
+
+  .socialGroup {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+}

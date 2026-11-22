@@ -1,0 +1,237 @@
+.container {
+  position: relative;
+  height: clamp(20rem, 55vw, 34rem);
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #181b1f;
+}
+
+.embedInfoAnchor {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-100% - 0.75rem));
+}
+
+.embedInfoAnchor .locationInfo {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: #14171a;
+  color: #e0e4e7;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.legendItem:hover,
+.legendItem:focus-visible {
+  border-color: var(--color-border-accent);
+  background: rgb(0 229 27 / 6%);
+}
+
+.legendItem:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.legendNumber {
+  display: grid;
+  flex: 0 0 1.8rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid var(--color-border-accent);
+  border-radius: 50%;
+  background: rgb(0 229 27 / 10%);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  border: 0;
+}
+
+.message {
+  position: absolute;
+  z-index: 1;
+  max-width: min(32rem, calc(100% - 1.5rem));
+  margin: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border-accent);
+  border-radius: 0.5rem;
+  background: #22262a;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.message p {
+  margin: 0;
+}
+
+.locationInfo {
+  position: absolute;
+  bottom: calc(100% + 0.65rem);
+  left: 50%;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 3rem));
+  padding: 1rem;
+  border: 1px solid var(--color-border-accent);
+  border-radius: 0.65rem;
+  background: #22262a;
+  color: #fff;
+  transform: translateX(-50%);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 45%);
+}
+
+.locationInfo::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-top: 0.55rem solid var(--color-accent);
+  border-right: 0.5rem solid transparent;
+  border-left: 0.5rem solid transparent;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.markerWrapper {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+}
+
+.locationLabel {
+  margin: 0 2rem 0.3rem 0;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.locationName {
+  margin: 0 2rem 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.mapLink {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.mapLink:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.closeInfo {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.closeInfo:hover,
+.closeInfo:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.closeInfo:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.retry {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+.marker {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 3px solid #14171a;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #080a0b;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 0.25rem 0.8rem rgb(0 0 0 / 35%);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.markerSelected .marker {
+  transform: scale(1.4);
+}
+
+.marker:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
