@@ -59,3 +59,19 @@ export const getGalleryPhotos = () =>
   sanity.fetch<GalleryPhoto[]>(
     `*[_type == "galleryPhoto"] | order(order asc){_id, title, category, order, image}`,
   );
+
+// ---------- Отзывы ----------
+export interface ReviewItem {
+  _id: string;
+  name: string;
+  date: string;
+  rating: number;
+  text: string;
+  source: string;
+  order: number;
+}
+
+export const getReviews = () =>
+  sanity.fetch<ReviewItem[]>(
+    `*[_type == "review"] | order(order asc){_id, name, date, rating, text, source, order}`,
+  );

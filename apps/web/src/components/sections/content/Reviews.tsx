@@ -1,44 +1,82 @@
 import { useState } from "react";
 import sectionStyles from "../Section.module.css";
 import styles from "./Reviews.module.css";
+import { getReviews, type ReviewItem } from "../../../api";
+import { useSanity } from "../../../useSanity";
 
-const yandexMapsUrl = "https://yandex.ru/maps/";
+const yandexMapsUrl =
+  "https://yandex.ru/maps/?filter=chain_id%3A211014408641&ll=30.219551%2C59.755085&mode=search&sctx=ZAAAAAgBEAAaKAoSCfa3BOCf7j1AER7BjZQt8E1AEhIJHekMjLysoT8R66urArUYjD8iBgABAgMEBSgKOABAAkgBYjxyZWxldl9waW5fc3VidGl0bGVfbXVsdGljbGFzcz1waW5fc3VidGl0bGVfbXVsdGljbGFzc19mbWxfdjNqAnJ1nQHNzMw9oAEAqAEAvQHckoZowgEMnYLrwcQGz4vXgpQGggIOZXNjb2JhciBnYW1pbmeKAgCSAgCaAgxkZXNrdG9wLW1hcHOqAkwyMTEwMTQ0MDg2NDEsNzcwNzk1Njg3NDIsMTE1NTc1NzAwMDE1LDE3MjY4OTYyNTAxNiwyMTI0Mzc4MzMyOTQsMTM5OTM3NjUwOTQ3sAIB&sll=30.219551%2C59.755085&sspn=1.175795%2C0.468988&text=escobar%20gaming&z=10.15";
 const visibleReviewsCount = 3;
 
 const reviewExamples = [
-  { id: 1 },
-  { id: 2 },
-  { id: 3 },
-  { id: 4 },
-  { id: 5 },
-  { id: 6 },
+  {
+    _id: "example-1",
+    name: "Имя гостя",
+    date: "",
+    rating: 5,
+    text: "текст отзыва",
+    source: "Яндекс Карты",
+    order: 1,
+  },
+  {
+    _id: "example-2",
+    name: "Имя гостя",
+    date: "",
+    rating: 5,
+    text: "текст отзыва",
+    source: "Яндекс Карты",
+    order: 2,
+  },
+  {
+    _id: "example-3",
+    name: "Имя гостя",
+    date: "",
+    rating: 5,
+    text: "текст отзыва",
+    source: "Яндекс Карты",
+    order: 3,
+  },
 ];
 
-function ReviewCard() {
+function formatReviewDate(date: string) {
+  if (!date) return "Дата отзыва";
+  return new Intl.DateTimeFormat("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${date}T00:00:00`));
+}
+
+function ReviewCard({ review }: { review: ReviewItem }) {
+  const initials = review.name.trim().charAt(0).toUpperCase() || "Г";
+
   return (
     <article className={styles.reviewCard}>
       <header className={styles.reviewHeader}>
         <span className={styles.avatar} aria-hidden="true">
-          Г
+          {initials}
         </span>
         <div className={styles.reviewer}>
-          <h3>Имя гостя</h3>
-          <p>Дата отзыва</p>
+          <h3>{review.name}</h3>
+          <p>{formatReviewDate(review.date)}</p>
         </div>
-        <span className={styles.source}>Яндекс Карты</span>
+        <span className={styles.source}>{review.source}</span>
       </header>
-      <p className={styles.stars} aria-label="Пример отображения оценки">
-        ★★★★★
+      <p className={styles.stars} aria-label={`Оценка: ${review.rating} из 5`}>
+        {"★".repeat(review.rating)}
+        {"☆".repeat(5 - review.rating)}
       </p>
-      <p className={styles.reviewText}>текст отзыва</p>
+      <p className={styles.reviewText}>{review.text}</p>
     </article>
   );
 }
 
 function Reviews() {
   const [showAllReviews, setShowAllReviews] = useState(false);
-  const initialReviews = reviewExamples.slice(0, visibleReviewsCount);
-  const additionalReviews = reviewExamples.slice(visibleReviewsCount);
+  const { data: reviews } = useSanity(getReviews);
+  const items = reviews?.length ? reviews : reviewExamples;
+  const initialReviews = items.slice(0, visibleReviewsCount);
+  const additionalReviews = items.slice(visibleReviewsCount);
 
   return (
     <section
@@ -57,7 +95,7 @@ function Reviews() {
 
       <div className={styles.reviewGrid} id="reviews-list">
         {initialReviews.map((review) => (
-          <ReviewCard key={review.id} />
+          <ReviewCard key={review._id} review={review} />
         ))}
         <div
           className={styles.additionalReviews}
@@ -68,7 +106,7 @@ function Reviews() {
           <div className={styles.additionalReviewsInner}>
             <div className={styles.additionalReviewsGrid}>
               {additionalReviews.map((review) => (
-                <ReviewCard key={review.id} />
+                <ReviewCard key={review._id} review={review} />
               ))}
             </div>
           </div>
@@ -76,7 +114,7 @@ function Reviews() {
       </div>
 
       <div className={styles.actions}>
-        {reviewExamples.length > visibleReviewsCount && (
+        {items.length > visibleReviewsCount && (
           <button
             className={styles.moreButton}
             type="button"
