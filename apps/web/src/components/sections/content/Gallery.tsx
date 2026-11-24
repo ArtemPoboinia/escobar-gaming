@@ -1,6 +1,9 @@
 import { useState } from "react"
 import styles from "../Section.module.css"
 import galleryStyles from "./Gallery.module.css"
+import { getGalleryPhotos, type GalleryPhoto } from "../../../api"
+import { useSanity } from "../../../useSanity"
+import { urlFor } from "../../../sanity"
 
 const galleryItems = [
   { title: "Игровая зона", category: "Общий зал" },
@@ -22,45 +25,62 @@ const galleryItems = [
 
 function Gallery() {
   const [showAllPhotos, setShowAllPhotos] = useState(false)
-  const initialItems = galleryItems.slice(0, 7)
-  const additionalItems = galleryItems.slice(7)
+  const { data: photos } = useSanity(getGalleryPhotos)
+  const items = photos?.length
+    ? photos
+    : galleryItems
+  const initialItems = items.slice(0, 5)
+  const additionalItems = items.slice(5)
 
-  function renderGalleryItem(item: (typeof galleryItems)[number]) {
+  function renderGalleryItem(
+    item: (typeof galleryItems)[number] | GalleryPhoto,
+  ) {
+    const image = "image" in item ? item.image : undefined
+
     return (
       <figure
         className={galleryStyles.galleryItem}
-        key={item.title}
+        key={"_id" in item ? item._id : item.title}
       >
         <div
           className={galleryStyles.imagePlaceholder}
           role="img"
           aria-label={`Здесь будет фотография: ${item.title}`}
         >
-          <span className={galleryStyles.imageIcon} aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect
-                x="3"
-                y="4"
-                width="18"
-                height="16"
-                rx="2"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <circle
-                cx="8.5"
-                cy="9"
-                r="1.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="m4 17 5-5 3 3 2-2 6 5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </span>
+          {image ? (
+            <img
+              className={galleryStyles.galleryImage}
+              src={urlFor(image).width(900).height(675).fit("crop").url()}
+              alt={item.title}
+              loading="lazy"
+            />
+          ) : (
+            <span className={galleryStyles.imageIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="3"
+                  y="4"
+                  width="18"
+                  height="16"
+                  rx="2"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="8.5"
+                  cy="9"
+                  r="1.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="m4 17 5-5 3 3 2-2 6 5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            </span>
+          )}
         </div>
         <figcaption className={galleryStyles.srOnly}>
           {item.title} — {item.category}

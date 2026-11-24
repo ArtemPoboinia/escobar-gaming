@@ -45,3 +45,17 @@ export const getCatalog = () =>
   sanity.fetch<CatalogLocation[]>(
     `*[_type == "location"] | order(order asc){_id, address, columns, ps5}`,
   );
+
+// ---------- Галерея ----------
+export interface GalleryPhoto {
+  _id: string;
+  title: string;
+  category: string;
+  order: number;
+  image: any;
+}
+
+export const getGalleryPhotos = () =>
+  sanity.fetch<GalleryPhoto[]>(
+    `*[_type == "galleryPhoto"] | order(order asc){_id, title, category, order, image}`,
+  );
