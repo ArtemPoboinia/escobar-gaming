@@ -14,7 +14,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(0.35rem, 1.2vw, 0.8rem);
+  gap: clamp(0.3rem, 1vw, 0.65rem);
+  margin-inline: -0.5rem;
 }
 
 .newsGrid {
