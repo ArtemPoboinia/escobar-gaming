@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import styles from "../Section.module.css"
 import galleryStyles from "./Gallery.module.css"
 import { getGalleryPhotos, type GalleryPhoto } from "../../../api"
@@ -25,12 +25,35 @@ const galleryItems = [
 
 function Gallery() {
   const [showAllPhotos, setShowAllPhotos] = useState(false)
+  const [initialPhotoCount, setInitialPhotoCount] = useState(() => {
+    if (window.matchMedia("(max-width: 479px)").matches) return 3
+    if (window.matchMedia("(max-width: 767px)").matches) return 4
+    return 5
+  })
   const { data: photos } = useSanity(getGalleryPhotos)
   const items = photos?.length
     ? photos
     : galleryItems
-  const initialItems = items.slice(0, 5)
-  const additionalItems = items.slice(5)
+  const initialItems = items.slice(0, initialPhotoCount)
+  const additionalItems = items.slice(initialPhotoCount)
+
+  useEffect(() => {
+    const singleColumn = window.matchMedia("(max-width: 479px)")
+    const twoColumns = window.matchMedia("(min-width: 480px) and (max-width: 767px)")
+    const updateLayout = () => {
+      if (singleColumn.matches) setInitialPhotoCount(3)
+      else if (twoColumns.matches) setInitialPhotoCount(4)
+      else setInitialPhotoCount(5)
+    }
+
+    updateLayout()
+    singleColumn.addEventListener("change", updateLayout)
+    twoColumns.addEventListener("change", updateLayout)
+    return () => {
+      singleColumn.removeEventListener("change", updateLayout)
+      twoColumns.removeEventListener("change", updateLayout)
+    }
+  }, [])
 
   function renderGalleryItem(
     item: (typeof galleryItems)[number] | GalleryPhoto,
