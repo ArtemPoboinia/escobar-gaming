@@ -26,7 +26,7 @@ function getNewsSummary(description: string) {
 function getNewsImageStyle(item: NewsItem) {
   return item.image
     ? {
-        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 10%), rgb(23 26 29 / 85%)), url("${urlFor(item.image).width(800).height(1000).url()}")`,
+        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 5%), rgb(23 26 29 / 50%)), url("${urlFor(item.image).width(800).height(1000).url()}")`,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }

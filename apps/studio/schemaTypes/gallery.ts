@@ -2,7 +2,7 @@ import {defineType, defineField} from 'sanity'
 
 export const galleryPhoto = defineType({
   name: 'galleryPhoto',
-  title: 'Фото галереи',
+  title: 'Галерея',
   type: 'document',
   fields: [
     defineField({

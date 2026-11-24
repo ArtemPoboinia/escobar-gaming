@@ -2,7 +2,7 @@ import {defineType, defineField} from 'sanity'
 
 export const news = defineType({
   name: 'news',
-  title: 'Новость',
+  title: 'Новости',
   type: 'document',
   fields: [
     defineField({

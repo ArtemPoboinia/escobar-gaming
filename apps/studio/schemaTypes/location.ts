@@ -2,7 +2,7 @@ import {defineType, defineField} from 'sanity'
 
 export const location = defineType({
   name: 'location',
-  title: 'Точка (каталог)',
+  title: 'Каталог',
   type: 'document',
   fields: [
     defineField({

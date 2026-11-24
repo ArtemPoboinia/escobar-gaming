@@ -2,7 +2,7 @@ import {defineType, defineField} from 'sanity'
 
 export const review = defineType({
   name: 'review',
-  title: 'Отзыв',
+  title: 'Отзывы',
   type: 'document',
   fields: [
     defineField({
