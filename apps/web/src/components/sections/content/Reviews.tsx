@@ -3,7 +3,7 @@ import sectionStyles from "../Section.module.css";
 import styles from "./Reviews.module.css";
 import { getReviews, type ReviewItem } from "../../../api";
 import { useSanity } from "../../../useSanity";
-import { TABLET_MEDIA_QUERY } from "../../../constants/breakpoints";
+import { BREAKPOINTS } from "../../../constants/breakpoints";
 import { useMediaQuery } from "../../../hooks/useMediaQuery";
 
 const yandexMapsUrl =
@@ -73,8 +73,10 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 function Reviews() {
   const [showAllReviews, setShowAllReviews] = useState(false);
-  const isTablet = useMediaQuery(TABLET_MEDIA_QUERY);
-  const visibleReviewsCount = isTablet ? 2 : 3;
+  const isAboveTabletBreakpoint = useMediaQuery(
+    `(min-width: ${BREAKPOINTS.tablet + 1}px)`,
+  );
+  const visibleReviewsCount = isAboveTabletBreakpoint ? 3 : 2;
   const { data: reviews } = useSanity(getReviews);
   const items = reviews?.length ? reviews : reviewExamples;
   const initialReviews = items.slice(0, visibleReviewsCount);
