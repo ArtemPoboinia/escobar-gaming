@@ -6,6 +6,7 @@ type Coordinates = [number, number];
 type YandexMap = {
   addChild: (child: unknown) => void;
   destroy: () => void;
+  setLocation: (location: { center: Coordinates; duration: number }) => void;
 };
 
 type YandexMapsApi = {
@@ -56,6 +57,30 @@ const mapCenter: Coordinates = [
     Math.max(...locations.map(({ coordinates }) => coordinates[1]))) /
     2,
 ];
+
+const zoomByWidth = {
+  from360: 8,
+  from390: 8,
+  from768: 9,
+  from1024: 10,
+  from1440: 10,
+};
+
+function getMapZoom() {
+  if (window.matchMedia("(min-width: 1440px)").matches) {
+    return zoomByWidth.from1440;
+  }
+  if (window.matchMedia("(min-width: 1024px)").matches) {
+    return zoomByWidth.from1024;
+  }
+  if (window.matchMedia("(min-width: 768px)").matches) {
+    return zoomByWidth.from768;
+  }
+  if (window.matchMedia("(min-width: 390px)").matches) {
+    return zoomByWidth.from390;
+  }
+  return zoomByWidth.from360;
+}
 
 let apiPromise: Promise<YandexMapsApi> | undefined;
 
@@ -177,6 +202,7 @@ function LocationInfo({
 
 function OpenCourtsMap() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<YandexMap | null>(null);
   const markerElementsRef = useRef<HTMLDivElement[]>([]);
   const selectedLocationRef = useRef<CourtLocation | null>(null);
   const apiKey = import.meta.env.VITE_YANDEX_MAPS_API_KEY;
@@ -188,7 +214,7 @@ function OpenCourtsMap() {
   const selectedCoordinates = selectedLocation?.coordinates ?? mapCenter;
   const embedParameters = new URLSearchParams({
     ll: `${selectedCoordinates[0]},${selectedCoordinates[1]}`,
-    z: selectedLocation ? "14" : "10",
+    z: String(getMapZoom()),
     l: "map",
     pt: locations
       .map(({ coordinates }) => `${coordinates[0]},${coordinates[1]},pm2rdm`)
@@ -198,6 +224,10 @@ function OpenCourtsMap() {
   function selectLocation(location: CourtLocation, index: number) {
     selectedLocationRef.current = location;
     setSelectedLocation(location);
+    mapRef.current?.setLocation({
+      center: location.coordinates,
+      duration: 500,
+    });
     markerElementsRef.current.forEach((element, markerIndex) => {
       const isSelected = markerIndex === index;
       element.classList.toggle(styles.markerSelected, isSelected);
@@ -244,10 +274,17 @@ function OpenCourtsMap() {
 
         setUseEmbedFallback(false);
         map = new api.YMap(container, {
-          location: { center: mapCenter, zoom: 10 },
+          location: { center: mapCenter, zoom: getMapZoom() },
         });
+        mapRef.current = map;
         map.addChild(new api.YMapDefaultSchemeLayer());
         map.addChild(new api.YMapDefaultFeaturesLayer());
+        if (selectedLocationRef.current) {
+          map.setLocation({
+            center: selectedLocationRef.current.coordinates,
+            duration: 500,
+          });
+        }
         markerElementsRef.current = [];
 
         locations.forEach((location, index) => {
@@ -304,6 +341,7 @@ function OpenCourtsMap() {
 
     return () => {
       isMounted = false;
+      mapRef.current = null;
       map?.destroy();
       markerElementsRef.current = [];
     };
