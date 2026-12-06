@@ -3,11 +3,11 @@ import sectionStyles from "../Section.module.css";
 import styles from "./Reviews.module.css";
 import { getReviews, type ReviewItem } from "../../../api";
 import { useSanity } from "../../../useSanity";
+import { TABLET_MEDIA_QUERY } from "../../../constants/breakpoints";
+import { useMediaQuery } from "../../../hooks/useMediaQuery";
 
 const yandexMapsUrl =
   "https://yandex.ru/maps/?filter=chain_id%3A211014408641&ll=30.219551%2C59.755085&mode=search&sctx=ZAAAAAgBEAAaKAoSCfa3BOCf7j1AER7BjZQt8E1AEhIJHekMjLysoT8R66urArUYjD8iBgABAgMEBSgKOABAAkgBYjxyZWxldl9waW5fc3VidGl0bGVfbXVsdGljbGFzcz1waW5fc3VidGl0bGVfbXVsdGljbGFzc19mbWxfdjNqAnJ1nQHNzMw9oAEAqAEAvQHckoZowgEMnYLrwcQGz4vXgpQGggIOZXNjb2JhciBnYW1pbmeKAgCSAgCaAgxkZXNrdG9wLW1hcHOqAkwyMTEwMTQ0MDg2NDEsNzcwNzk1Njg3NDIsMTE1NTc1NzAwMDE1LDE3MjY4OTYyNTAxNiwyMTI0Mzc4MzMyOTQsMTM5OTM3NjUwOTQ3sAIB&sll=30.219551%2C59.755085&sspn=1.175795%2C0.468988&text=escobar%20gaming&z=10.15";
-const visibleReviewsCount = 3;
-
 const reviewExamples = [
   {
     _id: "example-1",
@@ -73,6 +73,8 @@ function ReviewCard({ review }: { review: ReviewItem }) {
 
 function Reviews() {
   const [showAllReviews, setShowAllReviews] = useState(false);
+  const isTablet = useMediaQuery(TABLET_MEDIA_QUERY);
+  const visibleReviewsCount = isTablet ? 2 : 3;
   const { data: reviews } = useSanity(getReviews);
   const items = reviews?.length ? reviews : reviewExamples;
   const initialReviews = items.slice(0, visibleReviewsCount);
