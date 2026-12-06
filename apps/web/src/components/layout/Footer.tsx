@@ -74,7 +74,7 @@ function Footer() {
           <h2 className={styles.title}>Escobar Gaming</h2>
         </div>
         <div className={styles.socialGroup}>
-          <span className={styles.socialLabel}>Мы в соцсетях</span>
+          <span className={styles.socialLabel}>Мы в соцсетях:</span>
           <nav className={styles.socialLinks} aria-label="Социальные сети">
             {socialLinks.map((link) => (
               <a
