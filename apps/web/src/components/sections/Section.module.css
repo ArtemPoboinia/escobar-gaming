@@ -1,6 +1,6 @@
 .section {
   min-width: 0;
-  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  padding: 1rem;
   border: 1px solid var(--color-border);
   border-radius: 0.9rem;
   background: var(--color-surface);
@@ -27,8 +27,3 @@
   content: "";
 }
 
-@media (max-width: 420px) {
-  .section {
-    padding: 1rem;
-  }
-}

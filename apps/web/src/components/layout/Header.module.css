@@ -1,5 +1,5 @@
 .header {
-  padding: 1.1rem 1.35rem 0.75rem;
+  padding: 0.9rem 0.85rem 0.65rem;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
   background: rgb(25 28 31 / 96%);
@@ -11,15 +11,15 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.2rem;
-  margin-bottom: 1rem;
+  gap: 0.15rem;
+  margin-bottom: 0.8rem;
 }
 
 .brandIcon {
   display: block;
-  flex: 0 0 5rem;
-  width: 5rem;
-  height: 5rem;
+  flex-basis: 4rem;
+  width: 4rem;
+  height: 4rem;
   overflow: visible;
   border-radius: 0.55rem;
 }
@@ -53,17 +53,20 @@
 .navigation {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.2rem;
   padding-top: 0.7rem;
   border-top: 1px solid rgb(255 255 255 / 6%);
 }
 
 .link {
-  padding: 0.48rem 0.68rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.55rem;
   border: 1px solid transparent;
   border-radius: 0.55rem;
   color: #b8bec3;
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   text-decoration: none;
   transition:
     color 150ms ease,
@@ -90,33 +93,11 @@
   background: rgb(0 229 27 / 9%);
 }
 
-@media (max-width: 600px) {
-  .header {
-    padding: 0.9rem 0.85rem 0.65rem;
-  }
-
-  .brand {
-    gap: 0.15rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .brandIcon {
-    flex-basis: 4rem;
-    width: 4rem;
-    height: 4rem;
-  }
-
-  .navigation {
-    gap: 0.2rem;
-  }
-
-  .link {
-    padding: 0.42rem 0.55rem;
-    font-size: 0.78rem;
-  }
-}
-
 @media (min-width: 768px) {
+  .link {
+    min-height: 44px;
+  }
+
   .navigation {
     gap: 0.45rem;
   }
@@ -129,11 +110,5 @@
 
   .navigation {
     flex-wrap: nowrap;
-  }
-}
-
-@media (min-width: 1280px) {
-  .header {
-    padding-inline: 1.75rem;
   }
 }
