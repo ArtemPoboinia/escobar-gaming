@@ -120,7 +120,7 @@
 
 .configurationGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
   margin: 0.85rem;
 }
@@ -187,17 +187,17 @@
 }
 
 .sharedList {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   column-gap: 1rem;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 768px) {
   .configurationGrid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sharedList {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -206,25 +206,6 @@
   .sharedCard:hover {
     border-color: var(--color-border-accent);
     background: #272c31;
-  }
-}
-
-@media (max-width: 380px) {
-  .section {
-    padding: 0.85rem;
-  }
-
-  .equipmentItem {
-    grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 1.2fr);
-    column-gap: 0.35rem;
-  }
-
-  .equipmentItem dt {
-    font-size: 0.72rem;
-  }
-
-  .equipmentItem dd {
-    font-size: 0.76rem;
   }
 }
 

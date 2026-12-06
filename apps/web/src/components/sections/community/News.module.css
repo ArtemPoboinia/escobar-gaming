@@ -35,7 +35,7 @@
 }
 
 .newsCard {
-  flex: 0 0 calc((100% - 1.4rem) / 3);
+  flex: 0 0 100%;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--color-border);
@@ -109,8 +109,8 @@
 
 .sliderButton {
   display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid var(--color-border-accent);
   border-radius: 50%;
@@ -142,7 +142,7 @@
 .newsDialog {
   position: fixed;
   inset: 0;
-  width: min(52rem, calc(100vw - 2rem));
+  width: calc(100% - 1rem);
   max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
@@ -166,10 +166,10 @@
 
 .dialogLayout {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 0.75rem;
-  padding: 3.5rem 0.75rem 0.75rem;
+  gap: 0.35rem;
+  padding: 3.25rem 0.4rem 0.5rem;
 }
 
 .dialogArticle {
@@ -200,8 +200,8 @@
   top: 0.75rem;
   right: 0.75rem;
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid rgb(255 255 255 / 24%);
   border-radius: 50%;
@@ -226,8 +226,8 @@
 
 .dialogPrevious,
 .dialogNext {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 44px;
+  height: 44px;
   justify-self: center;
 }
 
@@ -257,40 +257,16 @@
   }
 }
 
-@media (max-width: 700px) {
-  .newsCard {
-    flex-basis: calc((100% - 0.7rem) / 2);
-  }
-}
-
-@media (max-width: 480px) {
-  .newsCard {
-    flex-basis: 100%;
-  }
-
+@media (min-width: 768px) {
   .newsDialog {
-    width: calc(100vw - 1rem);
-    max-height: calc(100dvh - 1rem);
+    width: min(52rem, calc(100% - 2rem));
   }
 
   .dialogLayout {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
-    gap: 0.35rem;
-    padding: 3.25rem 0.4rem 0.5rem;
+    gap: 0.75rem;
+    padding: 3.5rem 0.75rem 0.75rem;
   }
 
-  .dialogPrevious,
-  .dialogNext {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .dialogContent {
-    padding: 1rem;
-  }
-}
-
-@media (min-width: 768px) {
   .newsCard {
     flex-basis: calc((100% - 0.7rem) / 2);
   }
