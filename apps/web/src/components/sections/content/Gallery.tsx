@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import styles from "../Section.module.css"
 import galleryStyles from "./Gallery.module.css"
 import { getGalleryPhotos, type GalleryPhoto } from "../../../api"
 import { useSanity } from "../../../useSanity"
 import { urlFor } from "../../../sanity"
+import { useMediaQuery } from "../../../hooks/useMediaQuery"
+import { TABLET_MEDIA_QUERY } from "../../../constants/breakpoints"
 
 const galleryItems = [
   { title: "Игровая зона", category: "Общий зал" },
@@ -25,40 +27,14 @@ const galleryItems = [
 
 function Gallery() {
   const [showAllPhotos, setShowAllPhotos] = useState(false)
-  const [initialPhotoCount, setInitialPhotoCount] = useState(() => {
-    if (window.matchMedia("(max-width: 479px)").matches) return 3
-    if (window.matchMedia("(max-width: 767px)").matches) return 4
-    if (window.matchMedia("(max-width: 1023px)").matches) return 5
-    return 6
-  })
+  const isTablet = useMediaQuery(TABLET_MEDIA_QUERY)
+  const initialPhotoCount = isTablet ? 6 : 3
   const { data: photos } = useSanity(getGalleryPhotos)
   const items = photos?.length
     ? photos
     : galleryItems
   const initialItems = items.slice(0, initialPhotoCount)
   const additionalItems = items.slice(initialPhotoCount)
-
-  useEffect(() => {
-    const singleColumn = window.matchMedia("(max-width: 479px)")
-    const twoColumns = window.matchMedia("(min-width: 480px) and (max-width: 767px)")
-    const desktop = window.matchMedia("(min-width: 1024px)")
-    const updateLayout = () => {
-      if (singleColumn.matches) setInitialPhotoCount(3)
-      else if (twoColumns.matches) setInitialPhotoCount(4)
-      else if (desktop.matches) setInitialPhotoCount(6)
-      else setInitialPhotoCount(5)
-    }
-
-    updateLayout()
-    singleColumn.addEventListener("change", updateLayout)
-    twoColumns.addEventListener("change", updateLayout)
-    desktop.addEventListener("change", updateLayout)
-    return () => {
-      singleColumn.removeEventListener("change", updateLayout)
-      twoColumns.removeEventListener("change", updateLayout)
-      desktop.removeEventListener("change", updateLayout)
-    }
-  }, [])
 
   function renderGalleryItem(
     item: (typeof galleryItems)[number] | GalleryPhoto,

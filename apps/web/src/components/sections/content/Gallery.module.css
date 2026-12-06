@@ -18,7 +18,7 @@
 
 .galleryGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
 
@@ -59,7 +59,7 @@
 
 .additionalPhotosGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
 
@@ -124,7 +124,8 @@
 
 .moreButton {
   display: inline-flex;
-  min-height: 2.6rem;
+  min-height: 44px;
+  min-width: 44px;
   align-items: center;
   justify-content: center;
   padding: 0.55rem 0.85rem;
@@ -162,27 +163,6 @@
 @media (hover: hover) {
   .galleryItem:hover .imagePlaceholder {
     transform: scale(1.035);
-  }
-}
-
-@media (max-width: 767px) {
-  .galleryGrid,
-  .additionalPhotosGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 420px) {
-  .galleryGrid,
-  .additionalPhotosGrid {
-    gap: 0.45rem;
-  }
-}
-
-@media (min-width: 480px) and (max-width: 767px) {
-  .galleryGrid,
-  .additionalPhotosGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
