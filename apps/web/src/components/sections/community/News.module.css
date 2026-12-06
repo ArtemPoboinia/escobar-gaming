@@ -257,7 +257,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 550px) {
   .newsDialog {
     width: min(52rem, calc(100% - 2rem));
   }
