@@ -193,21 +193,10 @@
   }
 }
 
-@media (min-width: 1280px) {
-  .galleryGrid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .galleryGrid .galleryItem:nth-child(-n + 2) {
-    grid-column: span 3;
-  }
-
-  .galleryGrid .galleryItem:nth-child(n + 3):nth-child(-n + 5) {
-    grid-column: span 2;
-  }
-
+@media (min-width: 1024px) {
+  .galleryGrid,
   .additionalPhotosGrid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

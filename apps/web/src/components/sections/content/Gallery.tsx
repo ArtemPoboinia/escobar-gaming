@@ -28,7 +28,8 @@ function Gallery() {
   const [initialPhotoCount, setInitialPhotoCount] = useState(() => {
     if (window.matchMedia("(max-width: 479px)").matches) return 3
     if (window.matchMedia("(max-width: 767px)").matches) return 4
-    return 5
+    if (window.matchMedia("(max-width: 1023px)").matches) return 5
+    return 6
   })
   const { data: photos } = useSanity(getGalleryPhotos)
   const items = photos?.length
@@ -40,18 +41,22 @@ function Gallery() {
   useEffect(() => {
     const singleColumn = window.matchMedia("(max-width: 479px)")
     const twoColumns = window.matchMedia("(min-width: 480px) and (max-width: 767px)")
+    const desktop = window.matchMedia("(min-width: 1024px)")
     const updateLayout = () => {
       if (singleColumn.matches) setInitialPhotoCount(3)
       else if (twoColumns.matches) setInitialPhotoCount(4)
+      else if (desktop.matches) setInitialPhotoCount(6)
       else setInitialPhotoCount(5)
     }
 
     updateLayout()
     singleColumn.addEventListener("change", updateLayout)
     twoColumns.addEventListener("change", updateLayout)
+    desktop.addEventListener("change", updateLayout)
     return () => {
       singleColumn.removeEventListener("change", updateLayout)
       twoColumns.removeEventListener("change", updateLayout)
+      desktop.removeEventListener("change", updateLayout)
     }
   }, [])
 
