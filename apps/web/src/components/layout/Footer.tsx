@@ -54,9 +54,9 @@ const socialLinks = [
 ];
 
 const footerLinks = [
+  { label: "Новости", href: "#news" },
   { label: "Каталог", href: "#catalog" },
   { label: "Акции", href: "#current-promotions" },
-  { label: "Конфигурации ПК", href: "#pc-configurations" },
   { label: "Отзывы", href: "#reviews" },
   { label: "Контакты", href: "#contacts" },
 ];
