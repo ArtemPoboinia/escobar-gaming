@@ -153,15 +153,24 @@
   }
 
   .brand {
-    width: auto;
+    width: 100%;
     flex-direction: row;
+    justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
   }
 
   .socialGroup {
-    margin-left: 0;
-    padding-left: 0.75rem;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    width: auto;
+  }
+
+  .socialGroup {
     border-left: 1px solid rgb(255 255 255 / 10%);
   }
 }
