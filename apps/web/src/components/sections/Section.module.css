@@ -1,6 +1,6 @@
 .section {
   min-width: 0;
-  padding: 1rem;
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
   border: 1px solid var(--color-border);
   border-radius: 0.9rem;
   background: var(--color-surface);
