@@ -58,9 +58,11 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
 function News() {
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsDialogRef = useRef<HTMLDialogElement>(null)
+  const dialogContentRef = useRef<HTMLDivElement>(null)
   const touchStartXRef = useRef<number | null>(null)
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(true)
+  const [canScrollNewsContent, setCanScrollNewsContent] = useState(false)
   const [selectedNewsIndex, setSelectedNewsIndex] = useState<number | null>(null)
   const { data: newsItems, loading, error } = useSanity(getNews)
   const items = newsItems ?? []
@@ -75,6 +77,16 @@ function News() {
     setCanScrollBack(track.scrollLeft > 1)
     setCanScrollForward(
       track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
+    )
+  }
+
+  function updateNewsContentScrollHint() {
+    const content = dialogContentRef.current
+    if (!content) return
+
+    setCanScrollNewsContent(
+      content.scrollHeight > content.clientHeight + 1 &&
+        content.scrollTop + content.clientHeight < content.scrollHeight - 1,
     )
   }
 
@@ -158,6 +170,27 @@ function News() {
       window.scrollTo(0, scrollPosition)
     }
   }, [isNewsDialogOpen])
+
+  useEffect(() => {
+    const content = dialogContentRef.current
+    if (!selectedNews || !content) {
+      setCanScrollNewsContent(false)
+      return
+    }
+
+    const resizeObserver = new ResizeObserver(updateNewsContentScrollHint)
+    resizeObserver.observe(content)
+    Array.from(content.children).forEach((child) =>
+      resizeObserver.observe(child),
+    )
+    window.addEventListener("resize", updateNewsContentScrollHint)
+    updateNewsContentScrollHint()
+
+    return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener("resize", updateNewsContentScrollHint)
+    }
+  }, [selectedNews])
 
   return (
     <section
@@ -289,7 +322,12 @@ function News() {
                     {selectedNews.category}
                   </span>
                 </div>
-                <div className={styles.dialogContent}>
+                <div
+                  className={styles.dialogContent}
+                  ref={dialogContentRef}
+                  data-scroll-hint={canScrollNewsContent}
+                  onScroll={updateNewsContentScrollHint}
+                >
                   <time className={styles.date} dateTime={selectedNews.date}>
                     {formatNewsDate(selectedNews.date)}
                   </time>
