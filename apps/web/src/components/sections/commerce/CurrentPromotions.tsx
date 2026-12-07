@@ -50,9 +50,9 @@ function CurrentPromotions() {
 
           <div className={styles.rateTable}>
             <div className={styles.rateHeader} aria-hidden="true">
-              <span>Зона</span>
-              <span>Будни</span>
-              <span>Выходные</span>
+              <span className={styles.zonaWeekdayWeekends}>Зона</span>
+              <span className={styles.zonaWeekdayWeekends}>Будни</span>
+              <span className={styles.zonaWeekdayWeekends}>Выходные</span>
             </div>
             {overnightRates.map((rate) => (
               <div className={styles.rateRow} key={rate.zone}>

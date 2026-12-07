@@ -1,5 +1,6 @@
 .section {
   padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  padding-bottom: 12px;
   border: 1px solid var(--color-border-accent);
   border-radius: 0.9rem;
   background: var(--color-surface);
@@ -80,6 +81,7 @@
   font-size: 0.98rem;
   font-weight: 700;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .offerHeading p {
@@ -136,9 +138,9 @@
 }
 
 .zone {
-  color: #d3d8dc;
-  font-size: 0.74rem;
-  font-weight: 500;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
   text-align: left;
   margin-left: 0.25rem;
 }
@@ -156,6 +158,7 @@
     "title price"
     "detail price";
   align-content: center;
+  align-items: center;
   justify-items: start;
   column-gap: 0.75rem;
   padding: 0.75rem 0.85rem;
@@ -169,8 +172,13 @@
 
 .offerDetail {
   grid-area: detail;
-  margin: 0.2rem 0 0;
+  margin-top: 0.2rem;
   font-size: 0.72rem;
+}
+
+.zonaWeekdayWeekends {
+  color: var(--color-muted);
+  font-size: 0.75rem;
 }
 
 .offerPrice {
@@ -182,9 +190,9 @@
 .specialCard {
   display: grid;
   align-items: center;
-  justify-items: center;
+  justify-items: stretch;
   padding: 0.65rem;
-  text-align: center;
+  text-align: left;
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
@@ -193,7 +201,7 @@
 
 .specialCard h3 {
   color: #fff;
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   font-weight: 700;
 }
 
@@ -203,12 +211,20 @@
   font-size: 0.75rem;
 }
 
+.specialCard h3,
+.specialCard .offerDetail {
+  margin-left: 0.5rem;
+}
+
 .offerPrice {
   margin: 0;
   color: var(--color-accent);
   font-size: clamp(1.55rem, 3.2vw, 2.1rem);
   font-weight: 750;
   line-height: 1;
+  justify-self: end;
+  text-align: right;
+  transform: translateX(-1rem);
 }
 
 .rewards {
@@ -230,10 +246,11 @@
 
 .rewardCard h3 {
   margin: 0;
-  color: #e6eaed;
-  font-size: clamp(0.74rem, 1.25vw, 0.88rem);
-  font-weight: 650;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
   line-height: 1.2;
+  text-transform: uppercase;
 }
 
 .rewardCard p {
@@ -263,7 +280,7 @@
 
 @media (min-width: 768px) {
   .featuredOffers {
-    grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 1fr);
   }
 
   .rewards {
