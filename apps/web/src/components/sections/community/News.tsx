@@ -191,7 +191,6 @@ function News() {
           role="region"
           aria-roledescription="карусель"
           aria-label="Новости клуба"
-          tabIndex={0}
         >
           {loading && (
             <p className={styles.emptyState} role="status">Загрузка новостей...</p>

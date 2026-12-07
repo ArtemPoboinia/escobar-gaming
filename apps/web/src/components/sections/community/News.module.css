@@ -48,7 +48,9 @@
 }
 
 .newsCard:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-accent);
+  border-color: var(--color-border-accent);
+  outline: none;
+  transition: none;
 }
 
 .newsImage {
