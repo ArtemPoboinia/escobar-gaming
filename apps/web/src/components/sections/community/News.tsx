@@ -33,6 +33,28 @@ function getNewsImageStyle(item: NewsItem) {
     : undefined
 }
 
+function Chevron({ direction }: { direction: "left" | "right" }) {
+  const path =
+    direction === "left" ? "M15 4 7 12l8 8" : "m9 4 8 8-8 8"
+
+  return (
+    <svg
+      className={styles.sliderIcon}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d={path}
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function News() {
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsDialogRef = useRef<HTMLDialogElement>(null)
@@ -159,7 +181,7 @@ function News() {
           aria-controls="news-carousel"
           aria-label="Предыдущая новость"
         >
-          ←
+          <Chevron direction="left" />
         </button>
         <div
           className={styles.newsGrid}
@@ -222,7 +244,7 @@ function News() {
           aria-controls="news-carousel"
           aria-label="Следующая новость"
         >
-          →
+          <Chevron direction="right" />
         </button>
       </div>
       <dialog
@@ -257,7 +279,7 @@ function News() {
                 onClick={() => navigateNews(-1)}
                 disabled={selectedNewsIndex === 0}
               >
-                ←
+                <Chevron direction="left" />
               </button>
               <article className={styles.dialogArticle}>
                 <div
@@ -287,7 +309,7 @@ function News() {
                 onClick={() => navigateNews(1)}
                 disabled={selectedNewsIndex === items.length - 1}
               >
-                →
+                <Chevron direction="right" />
               </button>
             </div>
           </>
