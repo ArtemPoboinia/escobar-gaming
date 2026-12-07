@@ -47,7 +47,7 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
       <path
         d={path}
         stroke="currentColor"
-        strokeWidth="3"
+        strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
