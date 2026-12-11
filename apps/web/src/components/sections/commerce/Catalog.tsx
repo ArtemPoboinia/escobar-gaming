@@ -77,7 +77,9 @@ function Catalog() {
       consoleTariffs:
         location.ps5?.map((tariff) => ({
           type: tariff.duration,
-          price: `${tariff.price} ₽`,
+          price: tariff.priceAlt
+            ? `${tariff.price} / ${tariff.priceAlt}`
+            : String(tariff.price),
         })) ?? [],
     })) ?? [];
 

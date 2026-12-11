@@ -110,14 +110,24 @@ export const location = defineType({
             }),
             defineField({
               name: 'price',
-              title: 'Цена, ₽',
+              title: 'Цена (первая), ₽',
               type: 'number',
               validation: (r) => r.required().min(0),
             }),
+            defineField({
+              name: 'priceAlt',
+              title: 'Цена (вторая), ₽',
+              type: 'number',
+              description: 'Для одной цены оставь поле пустым',
+              validation: (r) => r.min(0),
+            }),
           ],
           preview: {
-            select: {title: 'duration', price: 'price'},
-            prepare: ({title, price}) => ({title, subtitle: `${price} ₽`}),
+            select: {title: 'duration', price: 'price', alt: 'priceAlt'},
+            prepare: ({title, price, alt}) => ({
+              title,
+              subtitle: alt ? `${price} / ${alt} ₽` : `${price} ₽`,
+            }),
           },
         },
       ],
