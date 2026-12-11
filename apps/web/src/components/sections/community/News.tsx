@@ -23,11 +23,11 @@ function getNewsSummary(description: string) {
   return `${summary.trimEnd()}…`
 }
 
-function getNewsImageStyle(item: NewsItem) {
+function getNewsImageStyle(item: NewsItem, fit: "cover" | "contain" = "cover") {
   return item.image
     ? {
-        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 5%), rgb(23 26 29 / 50%)), url("${urlFor(item.image).width(800).height(1000).url()}")`,
-        backgroundSize: "cover",
+        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 5%), rgb(23 26 29 / 50%)), url("${urlFor(item.image).width(1600).fit("max").url()}")`,
+        backgroundSize: fit,
         backgroundPosition: "center",
       }
     : undefined
@@ -316,7 +316,7 @@ function News() {
               <article className={styles.dialogArticle}>
                 <div
                   className={styles.dialogImage}
-                  style={getNewsImageStyle(selectedNews)}
+                  style={getNewsImageStyle(selectedNews, "contain")}
                 >
                   <span className={styles.imageLabel}>
                     {selectedNews.category}

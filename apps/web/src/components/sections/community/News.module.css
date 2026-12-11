@@ -185,9 +185,9 @@
 
 .dialogArticle {
   display: flex;
-  width: min(100%, 32rem);
-  height: calc(100dvh - 4.5rem);
-  max-height: 44rem;
+  width: min(100%, 25rem);
+  height: min(39.125rem, calc(100dvh - 4.5rem));
+  max-height: 39.125rem;
   min-width: 0;
   flex-direction: column;
   justify-self: center;
@@ -200,7 +200,9 @@
 .dialogImage {
   position: relative;
   display: flex;
-  flex: 0 0 58%;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  flex: 0 0 auto;
   align-items: flex-start;
   padding: 1rem;
   background-position: center;
@@ -215,7 +217,7 @@
 .dialogClose {
   position: absolute;
   z-index: 2;
-  top: 0.75rem;
+  top: 1.15rem;
   right: 0.75rem;
   display: grid;
   width: 44px;
