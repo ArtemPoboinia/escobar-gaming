@@ -23,11 +23,11 @@ function getNewsSummary(description: string) {
   return `${summary.trimEnd()}…`
 }
 
-function getNewsImageStyle(item: NewsItem) {
+function getNewsImageStyle(item: NewsItem, fit: "cover" | "contain" = "cover") {
   return item.image
     ? {
-        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 5%), rgb(23 26 29 / 50%)), url("${urlFor(item.image).width(800).height(1000).url()}")`,
-        backgroundSize: "cover",
+        backgroundImage: `linear-gradient(145deg, rgb(23 26 29 / 5%), rgb(23 26 29 / 50%)), url("${urlFor(item.image).width(1600).fit("max").url()}")`,
+        backgroundSize: fit,
         backgroundPosition: "center",
       }
     : undefined
@@ -58,9 +58,12 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
 function News() {
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsDialogRef = useRef<HTMLDialogElement>(null)
+  const dialogContentRef = useRef<HTMLDivElement>(null)
   const touchStartXRef = useRef<number | null>(null)
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(true)
+  const [canScrollNewsContent, setCanScrollNewsContent] = useState(false)
+  const [canScrollNewsContentBack, setCanScrollNewsContentBack] = useState(false)
   const [selectedNewsIndex, setSelectedNewsIndex] = useState<number | null>(null)
   const { data: newsItems, loading, error } = useSanity(getNews)
   const items = newsItems ?? []
@@ -76,6 +79,19 @@ function News() {
     setCanScrollForward(
       track.scrollLeft + track.clientWidth < track.scrollWidth - 1,
     )
+  }
+
+  function updateNewsContentScrollHint() {
+    const content = dialogContentRef.current
+    if (!content) return
+
+    const hasScrollableContent =
+      content.scrollHeight > content.clientHeight + 1
+    setCanScrollNewsContent(
+      hasScrollableContent &&
+        content.scrollTop + content.clientHeight < content.scrollHeight - 1,
+    )
+    setCanScrollNewsContentBack(hasScrollableContent && content.scrollTop > 1)
   }
 
   function scrollNews(direction: -1 | 1) {
@@ -158,6 +174,28 @@ function News() {
       window.scrollTo(0, scrollPosition)
     }
   }, [isNewsDialogOpen])
+
+  useEffect(() => {
+    const content = dialogContentRef.current
+    if (!selectedNews || !content) {
+      setCanScrollNewsContent(false)
+      setCanScrollNewsContentBack(false)
+      return
+    }
+
+    const resizeObserver = new ResizeObserver(updateNewsContentScrollHint)
+    resizeObserver.observe(content)
+    Array.from(content.children).forEach((child) =>
+      resizeObserver.observe(child),
+    )
+    window.addEventListener("resize", updateNewsContentScrollHint)
+    updateNewsContentScrollHint()
+
+    return () => {
+      resizeObserver.disconnect()
+      window.removeEventListener("resize", updateNewsContentScrollHint)
+    }
+  }, [selectedNews])
 
   return (
     <section
@@ -283,13 +321,19 @@ function News() {
               <article className={styles.dialogArticle}>
                 <div
                   className={styles.dialogImage}
-                  style={getNewsImageStyle(selectedNews)}
+                  style={getNewsImageStyle(selectedNews, "contain")}
                 >
                   <span className={styles.imageLabel}>
                     {selectedNews.category}
                   </span>
                 </div>
-                <div className={styles.dialogContent}>
+                <div
+                  className={styles.dialogContent}
+                  ref={dialogContentRef}
+                  data-scroll-hint={canScrollNewsContent}
+                  data-scroll-hint-top={canScrollNewsContentBack}
+                  onScroll={updateNewsContentScrollHint}
+                >
                   <time className={styles.date} dateTime={selectedNews.date}>
                     {formatNewsDate(selectedNews.date)}
                   </time>

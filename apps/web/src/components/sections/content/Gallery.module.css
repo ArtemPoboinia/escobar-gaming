@@ -33,6 +33,21 @@
   background: #181b1f;
 }
 
+.galleryPhotoButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.galleryPhotoButton:focus-visible {
+  border-color: var(--color-border-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 .additionalPhotos {
   max-height: 0;
   margin-top: 0;
@@ -160,9 +175,141 @@
   clip-path: inset(50%);
 }
 
+.photoDialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 1rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #f6f7f8;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.photoDialog::-webkit-scrollbar {
+  display: none;
+}
+
+.photoDialog::backdrop {
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(4px);
+}
+
+.dialogLayout {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 100dvh;
+  min-height: 0;
+  padding: 3.75rem 0.25rem 0.75rem;
+}
+
+.dialogPhoto {
+  display: flex;
+  width: min(100%, calc((100dvh - 4.5rem) * 4 / 3));
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  justify-self: center;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #181b1f;
+}
+
+.dialogImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  background: transparent;
+}
+
+.dialogArrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: #ffd84a;
+  cursor: pointer;
+}
+
+.dialogArrow:hover:not(:disabled),
+.dialogArrow:focus-visible,
+.dialogClose:hover,
+.dialogClose:focus-visible {
+  background: #22262a;
+}
+
+.dialogArrow:focus-visible,
+.dialogClose:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.dialogArrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dialogArrowIcon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.dialogClose {
+  position: absolute;
+  z-index: 1;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 @media (hover: hover) {
-  .galleryItem:hover .imagePlaceholder {
+  .galleryPhotoButton:hover .imagePlaceholder {
     transform: scale(1.035);
+  }
+}
+
+@media (min-width: 550px) {
+  .photoDialog {
+    width: min(76rem, calc(100% - 2rem));
+  }
+
+  .dialogLayout {
+    gap: 0.75rem;
+    padding: 3.5rem 0.75rem 0.75rem;
   }
 }
 
@@ -182,6 +329,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .imagePlaceholder {
+    transition: none;
+  }
+
+  .galleryPhotoButton,
+  .dialogArrow,
+  .dialogClose {
     transition: none;
   }
 
