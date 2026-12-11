@@ -32,6 +32,7 @@ export interface CatalogColumn {
 export interface Ps5Price {
   duration: string;
   price: number;
+  priceAlt?: number;
 }
 
 export interface CatalogLocation {

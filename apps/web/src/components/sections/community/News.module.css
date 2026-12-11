@@ -290,12 +290,7 @@
     #000 1.5rem,
     #000 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 1.5rem,
-    #000 100%
-  );
+  mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 100%);
 }
 
 .dialogContent[data-scroll-hint="true"][data-scroll-hint-top="true"] {
