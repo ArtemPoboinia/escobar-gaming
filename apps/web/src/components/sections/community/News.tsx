@@ -63,6 +63,7 @@ function News() {
   const [canScrollBack, setCanScrollBack] = useState(false)
   const [canScrollForward, setCanScrollForward] = useState(true)
   const [canScrollNewsContent, setCanScrollNewsContent] = useState(false)
+  const [canScrollNewsContentBack, setCanScrollNewsContentBack] = useState(false)
   const [selectedNewsIndex, setSelectedNewsIndex] = useState<number | null>(null)
   const { data: newsItems, loading, error } = useSanity(getNews)
   const items = newsItems ?? []
@@ -84,10 +85,13 @@ function News() {
     const content = dialogContentRef.current
     if (!content) return
 
+    const hasScrollableContent =
+      content.scrollHeight > content.clientHeight + 1
     setCanScrollNewsContent(
-      content.scrollHeight > content.clientHeight + 1 &&
+      hasScrollableContent &&
         content.scrollTop + content.clientHeight < content.scrollHeight - 1,
     )
+    setCanScrollNewsContentBack(hasScrollableContent && content.scrollTop > 1)
   }
 
   function scrollNews(direction: -1 | 1) {
@@ -175,6 +179,7 @@ function News() {
     const content = dialogContentRef.current
     if (!selectedNews || !content) {
       setCanScrollNewsContent(false)
+      setCanScrollNewsContentBack(false)
       return
     }
 
@@ -326,6 +331,7 @@ function News() {
                   className={styles.dialogContent}
                   ref={dialogContentRef}
                   data-scroll-hint={canScrollNewsContent}
+                  data-scroll-hint-top={canScrollNewsContentBack}
                   onScroll={updateNewsContentScrollHint}
                 >
                   <time className={styles.date} dateTime={selectedNews.date}>
