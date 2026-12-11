@@ -15,31 +15,6 @@ const socialLinks = [
     ),
   },
   {
-    name: "Instagram",
-    href: "https://www.instagram.com/cocobar_gaming/",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect
-          x="1.5"
-          y="1.5"
-          width="21"
-          height="21"
-          rx="5.5"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <circle
-          cx="12"
-          cy="12"
-          r="4.25"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <circle cx="17.5" cy="6.5" r="1.35" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
     name: "Telegram",
     href: "https://t.me/EscobarPabloGaming",
     icon: (

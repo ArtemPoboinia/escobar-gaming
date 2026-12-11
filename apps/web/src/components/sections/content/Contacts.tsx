@@ -3,7 +3,6 @@ import contactStyles from "./Contacts.module.css"
 
 const socialLinks = [
   { name: "VK", href: "https://vk.ru/escobargaming" },
-  { name: "Instagram", href: "https://www.instagram.com/cocobar_gaming/" },
   { name: "Telegram", href: "https://t.me/EscobarPabloGaming" },
 ]
 
